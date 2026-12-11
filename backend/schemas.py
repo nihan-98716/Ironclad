@@ -15,6 +15,8 @@ class ProviderType(str, Enum):
     GEMINI = "gemini"
     OPENAI = "openai"
     GROQ = "groq"
+    GROK = "grok"
+    OPENROUTER = "openrouter"
     OLLAMA = "ollama"
     OPENAI_COMPATIBLE = "openai_compatible"
 
