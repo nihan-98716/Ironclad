@@ -1,0 +1,115 @@
+:root {
+  /* Deep Obsidian-Matrix neutral stack — calm, minimal, organic elevation */
+  --bg: #060908;
+  --rail: #090d0c;
+  --surface: #0e1412;
+  --surface-2: #141d1a;
+  --surface-3: #1b2722;
+
+  /* Whisper-soft emerald-tinted hairlines (no harsh rectangular boxes) */
+  --border: rgba(110, 231, 183, 0.09);
+  --border-strong: rgba(110, 231, 183, 0.20);
+  --divider: rgba(255, 255, 255, 0.055);
+
+  /* Accessible ink stack */
+  --fg: #e9f1ee;
+  --muted: #8ea39b;
+  --subtle: #5c7068;
+
+  /* Refined Matrix Phosphor Emerald accent — usable for hours, never harsh neon */
+  --accent: #34d399;
+  --accent-hover: #4adeaa;
+  --accent-subtle: rgba(52, 211, 153, 0.10);
+  --accent-border: rgba(52, 211, 153, 0.26);
+  --accent-fg: #04130d;
+
+  /* Semantic states (softly desaturated, always paired with icons/labels) */
+  --pass: #34d399;
+  --pass-bg: rgba(52, 211, 153, 0.10);
+  --pass-border: rgba(52, 211, 153, 0.24);
+
+  --fail: #f06a62;
+  --fail-bg: rgba(240, 106, 98, 0.11);
+  --fail-border: rgba(240, 106, 98, 0.25);
+
+  --warn: #e5b84b;
+  --warn-bg: rgba(229, 184, 75, 0.10);
+  --warn-border: rgba(229, 184, 75, 0.24);
+
+  /* Distinctive Software-Tool Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Soft, organic geometry — zero sharp boxy edges */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  /* Crisp Operate-mode motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-mid: 200ms;
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(52, 211, 153, 0.22);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.display {
+  font-family: var(--font-display);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(110, 231, 183, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 231, 183, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
