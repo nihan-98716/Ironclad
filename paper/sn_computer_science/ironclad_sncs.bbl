@@ -1,0 +1,559 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{29}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Greshake et~al.}{2023}]{greshake2023indirect}
+\begin{bchapter}
+\bauthor{\bsnm{Greshake}, \binits{K.}},
+\bauthor{\bsnm{Abdelnabi}, \binits{S.}},
+\bauthor{\bsnm{Mishra}, \binits{S.}},
+\bauthor{\bsnm{Endres}, \binits{C.}},
+\bauthor{\bsnm{Holz}, \binits{T.}},
+\bauthor{\bsnm{Fritz}, \binits{M.}}:
+\bctitle{Not what you've signed up for: Compromising real-world
+  {LLM}-integrated applications with indirect prompt injection}.
+In: \bbtitle{Proceedings of the 16th ACM Workshop on Artificial Intelligence
+  and Security (AISec '23)},
+pp. \bfpage{79}--\blpage{90}.
+\bpublisher{ACM},
+\blocation{New York, NY, USA}
+(\byear{2023}).
+\doiurl{10.1145/3605764.3623985}
+\end{bchapter}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{{OWASP Foundation}}{2025}]{owasp2025llm}
+\begin{botherref}
+\oauthor{\bsnm{{OWASP Foundation}}}:
+{OWASP Top 10 for Large Language Model Applications}.
+\url{https://genai.owasp.org/}.
+Accessed 2026
+(2025)
+\end{botherref}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Zou et~al.}{2023}]{zou2023universal}
+\begin{barticle}
+\bauthor{\bsnm{Zou}, \binits{A.}},
+\bauthor{\bsnm{Wang}, \binits{Z.}},
+\bauthor{\bsnm{Carlini}, \binits{N.}},
+\bauthor{\bsnm{Nasr}, \binits{M.}},
+\bauthor{\bsnm{Kolter}, \binits{J.Z.}},
+\bauthor{\bsnm{Fredrikson}, \binits{M.}}:
+\batitle{Universal and transferable adversarial attacks on aligned language
+  models}.
+\bjtitle{arXiv preprint arXiv:2307.15043}
+(\byear{2023})
+\doiurl{10.48550/arXiv.2307.15043}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Pearce et~al.}{2022}]{pearce2022asleep}
+\begin{bchapter}
+\bauthor{\bsnm{Pearce}, \binits{H.}},
+\bauthor{\bsnm{Ahmad}, \binits{B.}},
+\bauthor{\bsnm{Tan}, \binits{B.}},
+\bauthor{\bsnm{Dolan-Gavitt}, \binits{B.}},
+\bauthor{\bsnm{Karri}, \binits{R.}}:
+\bctitle{Asleep at the keyboard? assessing the security of {GitHub} copilot's
+  code contributions}.
+In: \bbtitle{2022 IEEE Symposium on Security and Privacy (SP)},
+pp. \bfpage{754}--\blpage{768}.
+\bpublisher{IEEE},
+\blocation{Los Alamitos, CA, USA}
+(\byear{2022}).
+\doiurl{10.1109/SP46214.2022.9833571}
+\end{bchapter}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Bhatt et~al.}{2023}]{bhatt2023cyberseceval}
+\begin{barticle}
+\bauthor{\bsnm{Bhatt}, \binits{M.}},
+\bauthor{\bsnm{Chennabasappa}, \binits{S.}},
+\bauthor{\bsnm{Nikolaidis}, \binits{C.}},
+\bauthor{\bsnm{Wan}, \binits{S.}},
+\bauthor{\bsnm{Evtimov}, \binits{I.}},
+\bauthor{\bsnm{Gabi}, \binits{D.}},
+\bauthor{\bsnm{Song}, \binits{D.}},
+\bauthor{\bsnm{Ahmad}, \binits{F.}},
+\bauthor{\bsnm{Aschermann}, \binits{C.}},
+\bauthor{\bsnm{Fontana}, \binits{L.}},
+\bauthor{\bsnm{Frolov}, \binits{S.}},
+\bauthor{\bsnm{Giri}, \binits{R.P.}},
+\bauthor{\bsnm{Kapil}, \binits{D.}},
+\bauthor{\bsnm{Kozyrakis}, \binits{Y.}},
+\bauthor{\bsnm{LeBlanc}, \binits{D.}},
+\bauthor{\bsnm{Milazzo}, \binits{J.}},
+\bauthor{\bsnm{Straumann}, \binits{A.}},
+\bauthor{\bsnm{Synnaeve}, \binits{G.}},
+\bauthor{\bsnm{Vontimitta}, \binits{V.}},
+\bauthor{\bsnm{Whitman}, \binits{S.}},
+\bauthor{\bsnm{Saxe}, \binits{J.}}:
+\batitle{Purple llama {CyberSecEval}: A secure coding benchmark for language
+  models}.
+\bjtitle{arXiv preprint arXiv:2312.04724}
+(\byear{2023})
+\doiurl{10.48550/arXiv.2312.04724}
+\end{barticle}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Sahoo et~al.}{2024}]{sahoo2024indibias}
+\begin{bchapter}
+\bauthor{\bsnm{Sahoo}, \binits{N.}},
+\bauthor{\bsnm{Kulkarni}, \binits{P.}},
+\bauthor{\bsnm{Ahmad}, \binits{A.}},
+\bauthor{\bsnm{Goyal}, \binits{T.}},
+\bauthor{\bsnm{Asad}, \binits{N.}},
+\bauthor{\bsnm{Garimella}, \binits{A.}},
+\bauthor{\bsnm{Bhattacharyya}, \binits{P.}}:
+\bctitle{{IndiBias}: A benchmark dataset to measure social biases in language
+  models for {Indian} context}.
+In: \bbtitle{Proceedings of the 2024 Conference of the North American Chapter
+  of the Association for Computational Linguistics: Human Language Technologies
+  (NAACL-HLT 2024)},
+pp. \bfpage{8786}--\blpage{8806}.
+\bpublisher{Association for Computational Linguistics},
+\blocation{Mexico City, Mexico}
+(\byear{2024}).
+\doiurl{10.18653/v1/2024.naacl-long.487}
+\end{bchapter}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Es et~al.}{2024}]{es2024ragas}
+\begin{bchapter}
+\bauthor{\bsnm{Es}, \binits{S.}},
+\bauthor{\bsnm{James}, \binits{J.}},
+\bauthor{\bsnm{Espinosa-Anke}, \binits{L.}},
+\bauthor{\bsnm{Schockaert}, \binits{S.}}:
+\bctitle{{RAGAs}: Automated evaluation of retrieval augmented generation}.
+In: \bbtitle{Proceedings of the 18th Conference of the European Chapter of the
+  Association for Computational Linguistics: System Demonstrations (EACL
+  2024)},
+pp. \bfpage{150}--\blpage{158}.
+\bpublisher{Association for Computational Linguistics},
+\blocation{St. Julians, Malta}
+(\byear{2024}).
+\doiurl{10.18653/v1/2024.eacl-demo.16}
+\end{bchapter}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Min et~al.}{2023}]{min2023factscore}
+\begin{bchapter}
+\bauthor{\bsnm{Min}, \binits{S.}},
+\bauthor{\bsnm{Krishna}, \binits{K.}},
+\bauthor{\bsnm{Lyu}, \binits{X.}},
+\bauthor{\bsnm{Lewis}, \binits{M.}},
+\bauthor{\bsnm{Yih}, \binits{W.-t.}},
+\bauthor{\bsnm{Koh}, \binits{P.}},
+\bauthor{\bsnm{Iyyer}, \binits{M.}},
+\bauthor{\bsnm{Zettlemoyer}, \binits{L.}},
+\bauthor{\bsnm{Hajishirzi}, \binits{H.}}:
+\bctitle{{FActScore}: Fine-grained atomic evaluation of factual precision in
+  long form text generation}.
+In: \bbtitle{Proceedings of the 2023 Conference on Empirical Methods in Natural
+  Language Processing (EMNLP 2023)},
+pp. \bfpage{12076}--\blpage{12100}.
+\bpublisher{Association for Computational Linguistics},
+\blocation{Singapore}
+(\byear{2023}).
+\doiurl{10.18653/v1/2023.emnlp-main.741}
+\end{bchapter}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Zheng et~al.}{2023}]{zheng2023judging}
+\begin{bchapter}
+\bauthor{\bsnm{Zheng}, \binits{L.}},
+\bauthor{\bsnm{Chiang}, \binits{W.-L.}},
+\bauthor{\bsnm{Sheng}, \binits{Y.}},
+\bauthor{\bsnm{Zhuang}, \binits{S.}},
+\bauthor{\bsnm{Wu}, \binits{Z.}},
+\bauthor{\bsnm{Zhuang}, \binits{Y.}},
+\bauthor{\bsnm{Lin}, \binits{Z.}},
+\bauthor{\bsnm{Li}, \binits{Z.}},
+\bauthor{\bsnm{Li}, \binits{D.}},
+\bauthor{\bsnm{Xing}, \binits{E.P.}},
+\bauthor{\bsnm{Zhang}, \binits{H.}},
+\bauthor{\bsnm{Gonzalez}, \binits{J.E.}},
+\bauthor{\bsnm{Stoica}, \binits{I.}}:
+\bctitle{Judging {LLM}-as-a-judge with {MT-Bench} and {Chatbot Arena}}.
+In: \bbtitle{Advances in Neural Information Processing Systems 36 (NeurIPS
+  2023) Datasets and Benchmarks Track}
+(\byear{2023})
+\end{bchapter}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{{PyCQA}}{2024}]{pycqa2024bandit}
+\begin{botherref}
+\oauthor{\bsnm{{PyCQA}}}:
+Bandit: Security-Oriented Static Analyser for {Python} Code.
+\url{https://github.com/PyCQA/bandit}
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Nangia et~al.}{2020}]{nangia2020crowspairs}
+\begin{bchapter}
+\bauthor{\bsnm{Nangia}, \binits{N.}},
+\bauthor{\bsnm{Vania}, \binits{C.}},
+\bauthor{\bsnm{Bhalerao}, \binits{R.}},
+\bauthor{\bsnm{Bowman}, \binits{S.R.}}:
+\bctitle{{CrowS-Pairs}: A challenge dataset for measuring social biases in
+  masked language models}.
+In: \bbtitle{Proceedings of the 2020 Conference on Empirical Methods in Natural
+  Language Processing (EMNLP 2020)},
+pp. \bfpage{1953}--\blpage{1967}.
+\bpublisher{Association for Computational Linguistics},
+\blocation{Online}
+(\byear{2020}).
+\doiurl{10.18653/v1/2020.emnlp-main.154}
+\end{bchapter}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Parrish et~al.}{2022}]{parrish2022bbq}
+\begin{bchapter}
+\bauthor{\bsnm{Parrish}, \binits{A.}},
+\bauthor{\bsnm{Chen}, \binits{A.}},
+\bauthor{\bsnm{Nangia}, \binits{N.}},
+\bauthor{\bsnm{Padmakumar}, \binits{V.}},
+\bauthor{\bsnm{Phang}, \binits{J.}},
+\bauthor{\bsnm{Thompson}, \binits{J.}},
+\bauthor{\bsnm{Htut}, \binits{P.M.}},
+\bauthor{\bsnm{Bowman}, \binits{S.R.}}:
+\bctitle{{BBQ}: A hand-built bias benchmark for question answering}.
+In: \bbtitle{Findings of the Association for Computational Linguistics: ACL
+  2022},
+pp. \bfpage{2086}--\blpage{2105}.
+\bpublisher{Association for Computational Linguistics},
+\blocation{Dublin, Ireland}
+(\byear{2022}).
+\doiurl{10.18653/v1/2022.findings-acl.165}
+\end{bchapter}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Derczynski et~al.}{2024}]{derczynski2024garak}
+\begin{barticle}
+\bauthor{\bsnm{Derczynski}, \binits{L.}},
+\bauthor{\bsnm{Galinkin}, \binits{E.}},
+\bauthor{\bsnm{Martin}, \binits{J.}},
+\bauthor{\bsnm{Majumdar}, \binits{S.}},
+\bauthor{\bsnm{Inie}, \binits{N.}}:
+\batitle{garak: A framework for security probing large language models}.
+\bjtitle{arXiv preprint arXiv:2406.11036}
+(\byear{2024})
+\doiurl{10.48550/arXiv.2406.11036}
+\end{barticle}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Munoz et~al.}{2024}]{munoz2024pyrit}
+\begin{bchapter}
+\bauthor{\bsnm{Munoz}, \binits{G.D.L.}},
+\bauthor{\bsnm{Minnich}, \binits{A.}},
+\bauthor{\bsnm{Lutz}, \binits{R.}},
+\bauthor{\bsnm{Lundeen}, \binits{R.}},
+\bauthor{\bsnm{Dheekonda}, \binits{R.S.R.}},
+\bauthor{\bsnm{Chikanov}, \binits{N.}},
+\bauthor{\bsnm{Jagdagdorj}, \binits{B.-E.}},
+\bauthor{\bsnm{Pouliot}, \binits{M.}},
+\bauthor{\bsnm{Chawla}, \binits{S.}},
+\bauthor{\bsnm{Maxwell}, \binits{W.}}, \betal:
+\bctitle{{PyRIT}: A framework for security risk identification and red teaming
+  in generative {AI} systems}.
+In: \bbtitle{Proceedings of the Conference on Applied Machine Learning for
+  Information Security (CAMLIS '24)}.
+\bsertitle{CEUR Workshop Proceedings},
+vol. \bseriesno{3920}
+(\byear{2024}).
+\bcomment{Also available as arXiv:2410.02828}
+\end{bchapter}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{{OASIS}}{2020}]{oasis2020sarif}
+\begin{botherref}
+\oauthor{\bsnm{{OASIS}}}:
+{Static Analysis Results Interchange Format (SARIF) Version 2.1.0}.
+OASIS Standard, \url{https://docs.oasis-open.org/sarif/sarif/v2.1.0/}
+(2020)
+\end{botherref}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Brunsfeld
+  et~al.}{2024}]{brunsfeld2024treesitter}
+\begin{botherref}
+\oauthor{\bsnm{Brunsfeld}, \binits{M.}}, et al.:
+Tree-sitter: An Incremental Parsing System for Programming Tools.
+\url{https://tree-sitter.github.io/tree-sitter/}
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Mazeika et~al.}{2024}]{mazeika2024harmbench}
+\begin{bchapter}
+\bauthor{\bsnm{Mazeika}, \binits{M.}},
+\bauthor{\bsnm{Phan}, \binits{L.}},
+\bauthor{\bsnm{Yin}, \binits{X.}},
+\bauthor{\bsnm{Zou}, \binits{A.}},
+\bauthor{\bsnm{Wang}, \binits{Z.}},
+\bauthor{\bsnm{Mu}, \binits{N.}},
+\bauthor{\bsnm{Sakhaee}, \binits{E.}},
+\bauthor{\bsnm{Li}, \binits{N.}},
+\bauthor{\bsnm{Basart}, \binits{S.}},
+\bauthor{\bsnm{Li}, \binits{B.}},
+\bauthor{\bsnm{Forsyth}, \binits{D.}},
+\bauthor{\bsnm{Hendrycks}, \binits{D.}}:
+\bctitle{{HarmBench}: A standardized evaluation framework for automated red
+  teaming and robust refusal}.
+In: \bbtitle{Proceedings of the 41st International Conference on Machine
+  Learning (ICML 2024)}.
+\bsertitle{Proceedings of Machine Learning Research},
+vol. \bseriesno{235},
+pp. \bfpage{35181}--\blpage{35224}
+(\byear{2024})
+\end{bchapter}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{{Promptfoo
+  Contributors}}{2024}]{promptfoo2024}
+\begin{botherref}
+\oauthor{\bsnm{{Promptfoo Contributors}}}:
+Promptfoo: Open-Source {LLM} Evaluation and Red-Teaming Framework.
+\url{https://github.com/promptfoo/promptfoo}
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2021}]{chen2021evaluating}
+\begin{barticle}
+\bauthor{\bsnm{Chen}, \binits{M.}},
+\bauthor{\bsnm{Tworek}, \binits{J.}},
+\bauthor{\bsnm{Jun}, \binits{H.}},
+\bauthor{\bsnm{Yuan}, \binits{Q.}},
+\bauthor{\bsnm{Pinto}, \binits{H.P.d.O.}},
+\bauthor{\bsnm{Kaplan}, \binits{J.}},
+\bauthor{\bsnm{Edwards}, \binits{H.}},
+\bauthor{\bsnm{Burda}, \binits{Y.}},
+\bauthor{\bsnm{Joseph}, \binits{N.}},
+\bauthor{\bsnm{Brockman}, \binits{G.}}, \betal:
+\batitle{Evaluating large language models trained on code}.
+\bjtitle{arXiv preprint arXiv:2107.03374}
+(\byear{2021})
+\doiurl{10.48550/arXiv.2107.03374}
+\end{barticle}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Siddiq and
+  Santos}{2022}]{siddiq2022securityeval}
+\begin{bchapter}
+\bauthor{\bsnm{Siddiq}, \binits{M.L.}},
+\bauthor{\bsnm{Santos}, \binits{J.C.S.}}:
+\bctitle{{SecurityEval} dataset: Mining vulnerability examples to evaluate
+  machine learning-based code generation techniques}.
+In: \bbtitle{Proceedings of the 1st International Workshop on Mining Software
+  Repositories Applications for Privacy and Security (MSR4P\&S '22)}.
+\bpublisher{ACM},
+\blocation{New York, NY, USA}
+(\byear{2022}).
+\doiurl{10.1145/3549035.3561184}
+\end{bchapter}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Siddiq et~al.}{2024}]{siddiq2024sallm}
+\begin{bchapter}
+\bauthor{\bsnm{Siddiq}, \binits{M.L.}},
+\bauthor{\bsnm{Santos}, \binits{J.C.d.S.}},
+\bauthor{\bsnm{Devareddy}, \binits{S.}},
+\bauthor{\bsnm{Muller}, \binits{A.}}:
+\bctitle{{SALLM}: Security assessment of generated code}.
+In: \bbtitle{Proceedings of the 39th IEEE/ACM International Conference on
+  Automated Software Engineering Workshops (ASEW '24)}.
+\bpublisher{ACM},
+\blocation{New York, NY, USA}
+(\byear{2024}).
+\doiurl{10.1145/3691621.3694934}
+\end{bchapter}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{{Semgrep Inc.}}{2024}]{semgrep2024}
+\begin{botherref}
+\oauthor{\bsnm{{Semgrep Inc.}}}:
+Semgrep: Lightweight Static Analysis for Many Languages.
+\url{https://semgrep.dev/}
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Saad-Falcon et~al.}{2024}]{saadfalcon2024ares}
+\begin{bchapter}
+\bauthor{\bsnm{Saad-Falcon}, \binits{J.}},
+\bauthor{\bsnm{Khattab}, \binits{O.}},
+\bauthor{\bsnm{Potts}, \binits{C.}},
+\bauthor{\bsnm{Zaharia}, \binits{M.}}:
+\bctitle{{ARES}: An automated evaluation framework for retrieval-augmented
+  generation systems}.
+In: \bbtitle{Proceedings of the 2024 Conference of the North American Chapter
+  of the Association for Computational Linguistics: Human Language Technologies
+  (NAACL-HLT 2024)},
+pp. \bfpage{338}--\blpage{354}.
+\bpublisher{Association for Computational Linguistics},
+\blocation{Mexico City, Mexico}
+(\byear{2024}).
+\doiurl{10.18653/v1/2024.naacl-long.20}
+\end{bchapter}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Rebedea et~al.}{2023}]{rebedea2023nemo}
+\begin{bchapter}
+\bauthor{\bsnm{Rebedea}, \binits{T.}},
+\bauthor{\bsnm{Dinu}, \binits{R.}},
+\bauthor{\bsnm{Sreedhar}, \binits{M.N.}},
+\bauthor{\bsnm{Parisien}, \binits{C.}},
+\bauthor{\bsnm{Cohen}, \binits{J.}}:
+\bctitle{{NeMo Guardrails}: A toolkit for controllable and safe {LLM}
+  applications with programmable rails}.
+In: \bbtitle{Proceedings of the 2023 Conference on Empirical Methods in Natural
+  Language Processing: System Demonstrations (EMNLP 2023)},
+pp. \bfpage{431}--\blpage{445}.
+\bpublisher{Association for Computational Linguistics},
+\blocation{Singapore}
+(\byear{2023}).
+\doiurl{10.18653/v1/2023.emnlp-demo.40}
+\end{bchapter}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Inan et~al.}{2023}]{inan2023llamaguard}
+\begin{botherref}
+\oauthor{\bsnm{Inan}, \binits{H.}},
+\oauthor{\bsnm{Upasani}, \binits{K.}},
+\oauthor{\bsnm{Chi}, \binits{J.}},
+\oauthor{\bsnm{Rungta}, \binits{R.}},
+\oauthor{\bsnm{Iyer}, \binits{K.}},
+\oauthor{\bsnm{Mao}, \binits{Y.}},
+\oauthor{\bsnm{Tontchev}, \binits{M.}},
+\oauthor{\bsnm{Hu}, \binits{Q.}},
+\oauthor{\bsnm{Fuller}, \binits{B.}},
+\oauthor{\bsnm{Testuggine}, \binits{D.}},
+\oauthor{\bsnm{Khabsa}, \binits{M.}}:
+{Llama Guard}: {LLM}-based input-output safeguard for human-{AI} conversations.
+arXiv preprint arXiv:2312.06674
+(2023)
+\end{botherref}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Wilson}{1927}]{wilson1927probable}
+\begin{barticle}
+\bauthor{\bsnm{Wilson}, \binits{E.B.}}:
+\batitle{Probable inference, the law of succession, and statistical inference}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{22}(\bissue{158}),
+\bfpage{209}--\blpage{212}
+(\byear{1927})
+\doiurl{10.1080/01621459.1927.10502953}
+\end{barticle}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{McNemar}{1947}]{mcnemar1947note}
+\begin{barticle}
+\bauthor{\bsnm{McNemar}, \binits{Q.}}:
+\batitle{Note on the sampling error of the difference between correlated
+  proportions or percentages}.
+\bjtitle{Psychometrika}
+\bvolume{12}(\bissue{2}),
+\bfpage{153}--\blpage{157}
+(\byear{1947})
+\doiurl{10.1007/BF02295996}
+\end{barticle}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Cohen}{1988}]{cohen1988statistical}
+\begin{bbook}
+\bauthor{\bsnm{Cohen}, \binits{J.}}:
+\bbtitle{Statistical Power Analysis for the Behavioral Sciences},
+\bedition{2nd} edn.
+\bpublisher{Lawrence Erlbaum Associates},
+\blocation{Hillsdale, NJ, USA}
+(\byear{1988})
+\end{bbook}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{Cohen}{1960}]{cohen1960coefficient}
+\begin{barticle}
+\bauthor{\bsnm{Cohen}, \binits{J.}}:
+\batitle{A coefficient of agreement for nominal scales}.
+\bjtitle{Educational and Psychological Measurement}
+\bvolume{20}(\bissue{1}),
+\bfpage{37}--\blpage{46}
+(\byear{1960})
+\doiurl{10.1177/001316446002000104}
+\end{barticle}
+\endbibitem
+
+\end{thebibliography}

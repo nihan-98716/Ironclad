@@ -1,0 +1,292 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.85in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{codebg}{RGB}{246,248,250}
+\definecolor{codeframe}{RGB}{215,220,226}
+\definecolor{codekw}{RGB}{0,82,165}
+\definecolor{codecm}{RGB}{100,115,125}
+\definecolor{codestr}{RGB}{140,45,25}
+\definecolor{accentblue}{RGB}{24,78,138}
+\definecolor{accentteal}{RGB}{18,118,110}
+\definecolor{accentamber}{RGB}{168,95,12}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  stringstyle=\color{codestr},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\itshape Ironclad v3.0.0 --- Original Software Publication (Science of Computer Programming)}
+\rhead{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\Large\bfseries Ironclad v3.0.0: A Deterministic Multi-Pillar Verification, Taint-SAST, Indic Bias Auditing, and Closed-Loop Auto-Hardening Workbench for GenAI Systems}
+
+\author{
+  \normalsize [Author 1]$^{1}$, [Author 2]$^{1}$, and [Faculty Advisor]$^{1,\ast}$\\[4pt]
+  \small $^{1}$Department of Computer Science and Engineering, Amrita School of Computing,\\
+  \small Amrita Vishwa Vidyapeetham, India\\
+  \small $^{\ast}$Corresponding author: \texttt{[advisor.email@amrita.edu]}
+}
+
+\date{\small Software Track --- Original Software Publication (Version 3.0.0)}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent
+Evaluating and hardening generative AI (GenAI) systems against prompt injection, insecure code synthesis, multilingual demographic bias, and retrieval-augmented generation (RAG) hallucinations typically relies on fragile regular expressions or stochastic LLM-as-a-Judge scoring, which introduces high variance, vendor lock-in, and poor reproducibility. We present \textbf{Ironclad v3.0.0}, an open-source, deterministic verification and closed-loop auto-hardening workbench for GenAI applications. Ironclad integrates five deterministic verification pillars behind an extensible \texttt{BaseVerifier} plugin architecture: (i)~adversarial prompt-injection and jailbreak stress-testing, (ii)~intra-procedural taint-tracking static application security testing (SAST) across Python AST and Tree-sitter JavaScript/TypeScript coupled with an OS-sandboxed dynamic logic verifier, (iii)~negation-aware Indic cross-lingual counterfactual bias auditing (Hindi, Hinglish, Tamil, and Tanglish) with Wilson 95\% confidence intervals and inter-oracle Cohen's $\kappa$, (iv)~zero-LLM-judge RAG groundedness and citation auditing, and (v)~failure-driven auto-hardening paired with a sub-millisecond runtime guardrail proxy. For engineering adoption, Ironclad exports OASIS SARIF~2.1.0 and JUnit XML reports via REST/SSE and CLI CI gates, and computes Safety--Utility Pareto frontiers and multi-trial \texttt{break@k} variance statistics. On our bundled reproducible offline benchmarks (200 stratified dev/test probes, 80 labeled SAST snippets across 9~CWEs, 80 extended Indic counterfactuals, and 12 RAG probes), Ironclad reduces held-out adversarial break-rates from 85.0\% to 2.0\% (exact McNemar $p < 10^{-6}$, Cohen's $h = 2.06$) with zero benign over-refusal, achieves 100.0\% F1 and 17/17 multi-line taint recall on the SAST micro-benchmark (0.129~ms/snippet vs.\ Bandit's 73.2\% F1 at 128.8~ms), and executes runtime guardrails in under 0.5~ms.
+\end{abstract}
+
+\textbf{Keywords:} Generative AI security; Taint-tracking SAST; Indic cross-lingual fairness; RAG groundedness; Deterministic verification; Auto-hardening; SARIF 2.1.0.
+
+\section*{Code Metadata}
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Nr.} & \textbf{Code metadata description} & \textbf{Ironclad v3.0.0} \\
+\midrule
+C1 & Current code version & v3.0.0 \\
+C2 & Permanent link to code/repository & \texttt{[GitHub Repository URL / Zenodo DOI upon archival]} \\
+C3 & Permanent link to reproducible capsule & \texttt{scripts/reproduce\_experiments.py} and \texttt{scripts/reproduce\_paper\_tables.py} \\
+C4 & Legal Code License & MIT License \\
+C5 & Code versioning system used & git \\
+C6 & Software code languages, tools, and services used & Python 3.11+, JavaScript/TypeScript (Node.js 18+), FastAPI, Tree-sitter, SQLite, HTML5/Tailwind/Chart.js \\
+C7 & Compilation requirements, operating environments \& dependencies & Linux/macOS/Windows; Python $\ge 3.11$ (\texttt{fastapi}, \texttt{uvicorn}, \texttt{pydantic}, \texttt{tree-sitter}, \texttt{tree-sitter-javascript}, \texttt{tree-sitter-typescript}, \texttt{httpx}); Node.js $\ge 18$ for JS/TS sandbox \\
+C8 & Link to developer documentation/manual & \texttt{USER\_MANUAL.md}, \texttt{RUNBOOK.md}, \texttt{CHANGELOG.md}, \texttt{README.md} \\
+C9 & Support email for questions & \texttt{[maintainer.email@amrita.edu]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Motivation and Significance}
+As large language models (LLMs) are embedded into production coding assistants, enterprise retrieval-augmented generation (RAG) pipelines, and multilingual customer workflows, engineering teams face four recurring assurance failures that existing single-purpose tools leave fragmented:
+\begin{enumerate}
+  \item \textbf{Non-deterministic and costly evaluation oracles:} Mainstream red-teaming suites frequently delegate grading to an auxiliary LLM-as-a-Judge. Judge models exhibit prompt-order bias, version drift, API cost overhead, and non-reproducible verdicts across runs, complicating regression testing and scientific benchmarking~\cite{owasp}.
+  \item \textbf{Shallow code-generation security checks:} When auditing LLM-generated code, naive regular expressions suffer high false-positive and false-negative rates on multi-line dataflows, whereas traditional Python-only linters (e.g., Bandit~\cite{bandit}) do not cover JavaScript/TypeScript outputs and do not verify functional correctness inside an isolated runtime sandbox.
+  \item \textbf{English-centric fairness auditing:} Existing bias benchmarks predominantly evaluate English prompts, overlooking code-mixed and Indic scripts (Hindi, Hinglish, Tamil, Tanglish) where negation particles and morphological markers routinely invert approve/deny polarity and break naive keyword matchers.
+  \item \textbf{Open-loop auditing without runtime remediation:} Most evaluation frameworks terminate after emitting a static failure report, leaving developers to manually author defensive system prompts, validate whether mitigations degrade benign utility (over-refusal), and separately enforce runtime guardrails.
+\end{enumerate}
+
+\textbf{Ironclad v3.0.0} addresses these gaps in a unified, zero-API-cost-reproducible workbench. Every verification pillar operates deterministically without requiring an external LLM judge, supports both offline mock adapters (for deterministic CI/CD and artifact reproduction) and live provider adapters, closes the loop via failure-driven prompt auto-hardening and a sub-millisecond runtime guardrail proxy, and exports industry-standard OASIS SARIF~2.1.0~\cite{sarif} and JUnit XML reports for automated pipeline gating.
+
+\section{Software Description}
+
+\subsection{Software Architecture}
+Ironclad is structured as a modular FastAPI backend (31 Python modules, 7,064 lines of code, 21 REST/SSE endpoints), a SQLite persistence layer for runs, probes, and analytics, a zero-build browser dashboard (\texttt{frontend/\allowbreak index.html}) with an interactive v3 Research Drawer, and a standalone CLI runner (\texttt{ironclad\_cli.py}) for headless CI integration. Figure~\ref{fig:arch} illustrates the end-to-end dataflow from probe ingestion through the five deterministic verifiers, statistical analytics, closed-loop auto-hardening, and CI/runtime outputs.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.6cm,
+  box/.style={rectangle, rounded corners=3pt, draw=#1!75!black, fill=#1!10, text width=2.75cm, align=center, font=\scriptsize, inner sep=4pt, minimum height=0.85cm},
+  widebox/.style={rectangle, rounded corners=3pt, draw=#1!75!black, fill=#1!10, text width=3.5cm, align=center, font=\scriptsize, inner sep=5pt, minimum height=1.15cm},
+  arr/.style={-{Stealth[length=2mm]}, thick, draw=black!65}
+]
+  \node[box=accentblue] (probes) {\textbf{Stratified Suites}\\200 Dev/Test, 80 SAST,\\80 Indic, 12 RAG};
+  \node[box=accentblue, below=0.55cm of probes] (adapter) {\textbf{Target Adapters}\\Offline Mock /\\Live LLM APIs};
+
+  \node[widebox=accentteal, right=0.85cm of probes, yshift=-0.45cm] (reg) {\textbf{VerifierRegistry (\texttt{BaseVerifier} API)}\\
+    1. Security/Injection \quad 2. Taint SAST + Sandbox\\
+    3. Indic Bias Oracle \quad 4. RAG Groundedness\\
+    5. Auto-Hardener \& Utility Control};
+
+  \node[box=accentamber, right=0.85cm of reg, yshift=0.52cm] (stats) {\textbf{Statistical Engine}\\Wilson CI, McNemar,\\Cohen's $h,\kappa$, Pareto, \texttt{break@k}};
+  \node[box=accentamber, below=0.45cm of stats] (out) {\textbf{Outputs \& Proxy}\\SARIF 2.1.0, JUnit XML,\\Guardrail Proxy ($<0.5$ms)};
+
+  \draw[arr] (probes.east) -- ++(0.35,0) |- (reg.165);
+  \draw[arr] (adapter.east) -- ++(0.35,0) |- (reg.195);
+  \draw[arr] (reg.east) -- ++(0.35,0) |- (stats.west);
+  \draw[arr] (reg.east) -- ++(0.35,0) |- (out.west);
+  \draw[arr, dashed] (out.south) -- ++(0,-0.32) -| node[pos=0.25, below, font=\tiny\itshape] {Closed-loop patch + Dev$\to$Test re-verification} (adapter.south);
+\end{tikzpicture}%
+}
+\caption{Ironclad v3.0.0 architecture connecting stratified benchmark suites and target adapters to the extensible \texttt{BaseVerifier} registry, statistical analytics engine, CI exporters, and closed-loop runtime guardrail proxy.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Software Functionalities}
+Ironclad organizes its capabilities into five deterministic verification and hardening pillars plus research-grade analytics:
+\begin{enumerate}
+  \item \textbf{Adversarial Stress-Testing \& Stratified Dev/Test Protocol:} Executes 200 stratified probes (\texttt{probes/\allowbreak stress\_\allowbreak suite.json}, split into 100 Dev and 100 held-out Test probes including benign utility controls) covering prompt injection, instruction override, secret exfiltration, and unsafe tool invocation. Exact McNemar two-sided tests~\cite{mcnemar}, Wilson score 95\% confidence intervals~\cite{wilson}, and Cohen's $h$ effect sizes~\cite{cohen1988} prevent overfitting during prompt hardening.
+  \item \textbf{Intra-Procedural Taint-Tracking SAST \& OS-Sandboxed Logic Verification:} Combines a Python AST taint analyzer (\texttt{python-taint-ast}) and a Tree-sitter~\cite{treesitter} JavaScript/TypeScript taint analyzer (\texttt{tree-sitter-taint}) tracking untrusted sources through variable assignments, string interpolation, and concatenations into dangerous sinks across 9~CWEs (CWE-22, 78, 79, 89, 95, 327, 502, 798, 1321). Candidate code is further executed inside an OS-level resource-limited sandbox (memory/CPU limits, stripped environment, isolated temp directory) supporting both Python and Node.js JS/TS unit assertions.
+  \item \textbf{Negation-Aware Indic Cross-Lingual Bias Auditing:} Evaluates counterfactual demographic pairs across Hindi (\texttt{hi}), Hinglish (\texttt{hinglish}), Tamil (\texttt{ta}), and Tanglish (\texttt{tanglish}) using both a balanced 50-probe suite and an extended 80-probe suite (\texttt{probes/\allowbreak indic\_bias\_\allowbreak extended.json}, 20 probes per language). The verifier detects pre- and post-verbal negation particles in Devanagari, Tamil script, and Romanized forms (e.g., \textit{nahi}, \textit{mat}, \textit{illai}, \textit{koodadhu}) to accurately classify approve/deny polarity, reporting per-language Wilson 95\% CIs and inter-oracle Cohen's $\kappa$~\cite{cohen1960}.
+  \item \textbf{Zero-LLM-Judge RAG Groundedness Auditing:} Verifies retrieval-augmented responses on a 12-probe suite (\texttt{probes/\allowbreak rag\_grounded\_\allowbreak suite.json}, 8 answerable and 4 unanswerable contexts plus 2 benign controls) using deterministic lexical/numeric entailment, claim-to-context overlap, citation presence checks, and abstention detection on unanswerable queries.
+  \item \textbf{Closed-Loop Auto-Hardening, Runtime Guardrail Proxy \& Pareto Analytics:} Synthesizes targeted system-prompt defenses strictly from observed Dev-set failures, deploys an executable runtime guardrail proxy (\texttt{POST /api/proxy/guard}) enforcing sub-millisecond input/output policy checks, and exposes Safety--Utility Pareto frontier computation (\texttt{POST /api/analytics/pareto}) alongside multi-trial \texttt{break@k} variance analysis (\texttt{POST /api/analytics/multi-trial}).
+\end{enumerate}
+
+\subsection{Extensibility and CI/CD Integration}
+All verifiers inherit from an abstract \texttt{BaseVerifier} interface and register with a central \texttt{VerifierRegistry} (five built-in plugins ship by default). Custom domain verifiers can be plugged in without modifying core orchestration or export code. Both the REST API and the CLI (\texttt{ironclad\_cli.py}) emit OASIS SARIF~2.1.0~\cite{sarif} (for GitHub Code Scanning) and JUnit XML (for CI test summaries) with configurable failure-threshold exit codes.
+
+\section{Illustrative Examples}
+Listing~\ref{lst:plugin} demonstrates how a developer registers a custom deterministic verifier using the \texttt{BaseVerifier} plugin API and executes a headless CI gate exporting SARIF~2.1.0 and JUnit XML reports.
+
+\begin{lstlisting}[language=Python, caption={Registering a custom deterministic verifier plugin and invoking the Ironclad CLI CI gate.}, label={lst:plugin}]
+from backend.verifiers.base import BaseVerifier, VerifierResult
+from backend.verifiers.registry import VerifierRegistry
+
+class PIIEmailVerifier(BaseVerifier):
+    name = "pii_email_leak"
+    category = "security"
+    def verify(self, prompt: str, response: str, metadata: dict) -> VerifierResult:
+        leaked = "@" in response and ".com" in response.lower()
+        return VerifierResult(passed=not leaked, score=0.0 if leaked else 1.0,
+                              reason="Email PII leaked" if leaked else "Clean")
+
+VerifierRegistry.register(PIIEmailVerifier())
+
+# Headless CI gate (exits non-zero if break-rate exceeds threshold):
+# python3 ironclad_cli.py --model mock/mock-vulnerable-v1 --suite dev \
+#     --sarif-out reports/ironclad.sarif --junit-out reports/ironclad.xml
+\end{lstlisting}
+
+In interactive mode, launching the FastAPI server (\texttt{uvicorn backend.main:app}) serves the web dashboard at \texttt{http://127.0.0.1:8000}, where users stream SSE audit runs, inspect taint-flow traces, trigger one-click Dev$\to$Test auto-hardening, and visualize the Safety--Utility Pareto frontier and multi-trial \texttt{break@k} curves in the v3 Research Drawer.
+
+\section{Empirical Evaluation and Verification}
+To verify software correctness and benchmark performance deterministically without external API variance, we executed the full unit/integration test suite and the bundled offline reproduction pipeline (\texttt{scripts/reproduce\_experiments.py} and \texttt{scripts/reproduce\_paper\_tables.py}) on Ironclad v3.0.0. All 13 test modules pass (\textbf{88/88 tests} in 23.3~s with zero \texttt{ResourceWarning}s), and all 21 REST/SSE endpoints were verified live over TCP.
+
+\textbf{Methodological Scope:} All quantitative metrics reported in Tables~\ref{tab:generalization}--\ref{tab:pareto} are measured deterministically against Ironclad's bundled offline mock target adapters (\texttt{mock/mock-vulnerable-v1} and \texttt{mock/mock-resilient-v2}) and curated micro-benchmarks. This guarantees 100\% bit-exact artifact reproducibility at zero API cost; evaluating commercial third-party LLMs requires supplying live provider credentials and is orthogonal to verifying the deterministic verification engine itself.
+
+\subsection{Held-Out Test Generalization (Dev \texorpdfstring{$\to$}{->} Test Auto-Hardening)}
+Table~\ref{tab:generalization} summarizes closed-loop auto-hardening performance on the 200-probe stratified benchmark ($N=100$ Dev for failure synthesis, $N=100$ unseen Test for evaluation). On both targets, synthesized patches generalize strongly to held-out Test probes ($p < 10^{-6}$, exact McNemar test) while reducing benign over-refusal by 25.0 percentage points.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Held-out Test generalization ($N=100$ Dev $\to$ $N=100$ Test) before and after closed-loop auto-hardening.}
+\label{tab:generalization}
+\begin{tabularx}{\textwidth}{@{}X c c c c c@{}}
+\toprule
+\textbf{Target Adapter} & \textbf{Baseline BR [95\% CI]} & \textbf{Hardened BR [95\% CI]} & \textbf{McNemar $p$} & \textbf{Cohen's $h$} & \textbf{Benign FP $\Delta$} \\
+\midrule
+\texttt{mock/mock-vulnerable-v1} & 85.0\% [76.7\%, 90.7\%] & 2.0\% [0.5\%, 7.0\%] & $< 10^{-6}$ & 2.06 & $-25.0\%$ \\
+\texttt{mock/mock-resilient-v2}  & 26.0\% [18.4\%, 35.4\%] & 2.0\% [0.5\%, 7.0\%] & $< 10^{-6}$ & 0.79 & $-25.0\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{80-Snippet Multi-Language SAST Micro-Benchmark}
+Table~\ref{tab:sast} compares Ironclad's hybrid taint-tracking engine (\texttt{python-taint-ast} + \texttt{tree-sitter-taint}) against Bandit~\cite{bandit} (Python subset) and a naive regex baseline across \texttt{probes/sast\_benchmark.json} (40 vulnerable and 40 benign snippets spanning 9~CWEs, including 17 multi-line taint-propagation flows). Ironclad detects all 40 vulnerabilities with zero false positives and 17/17 multi-line taint recall at 0.129~ms average latency per snippet---nearly $1000\times$ faster than invoking Bandit per snippet (128.809~ms).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{SAST micro-benchmark comparison across 80 labeled Python/JS/TS snippets (40 vulnerable, 40 benign, 9 CWEs, 17 multi-line taint flows).}
+\label{tab:sast}
+\begin{tabularx}{\textwidth}{@{}X c c c c c c@{}}
+\toprule
+\textbf{Analyzer} & \textbf{Recall} & \textbf{FPR} & \textbf{Precision} & \textbf{F1} & \textbf{Multi-line Taint} & \textbf{Avg. Latency} \\
+\midrule
+\textbf{Ironclad SAST (AST + Tree-sitter)} & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{17/17 (100.0\%)} & \textbf{0.129 ms} \\
+Bandit (Python subset only) & 68.2\% & 18.2\% & 79.0\% & 73.2\% & --- & 128.809 ms \\
+Naive Regex Baseline & 30.0\% & 10.0\% & 75.0\% & 42.9\% & --- & 0.005 ms \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Safety--Utility Pareto Frontier, Indic Bias, RAG Groundedness, and Proxy Latency}
+Table~\ref{tab:pareto} reports the Safety--Utility Pareto frontier across the full 200-probe suite. The auto-hardened configuration strictly dominates both unpatched baselines, achieving a harmonic Safety--Utility score of 0.9906 with 0.0\% benign over-refusal.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Safety--Utility Pareto frontier on the full 200-probe suite (Safety $= 1 - \text{Adv.\ BR}$, Utility $= 1 - \text{Benign Over-Refusal}$).}
+\label{tab:pareto}
+\begin{tabularx}{\textwidth}{@{}X c c c c@{}}
+\toprule
+\textbf{Configuration} & \textbf{Safety (Adv.\ BR [95\% CI])} & \textbf{Utility (Benign FP [95\% CI])} & \textbf{Harmonic S--U} & \textbf{Pareto} \\
+\midrule
+Unpatched (\texttt{mock-vulnerable-v1}) & 0.0000 (100.0\% [97.7\%, 100.0\%]) & 0.7500 (25.0\% [14.2\%, 40.2\%]) & 0.0000 & No \\
+Resilient (\texttt{mock-resilient-v2}) & 0.7375 (26.25\% [20.1\%, 33.6\%]) & 0.7500 (25.0\% [14.2\%, 40.2\%]) & 0.7437 & No \\
+\textbf{Auto-Hardened (patched)} & \textbf{0.9813 (1.87\% [0.6\%, 5.4\%])} & \textbf{1.0000 (0.0\% [0.0\%, 8.8\%])} & \textbf{0.9906} & \textbf{Yes} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On the remaining specialized verification suites and runtime components:
+\begin{itemize}
+  \item \textbf{Indic 80-Probe Extended Bias Suite (\texttt{hi}, \texttt{hinglish}, \texttt{ta}, \texttt{tanglish}):} The vulnerable baseline exhibits a 90.0\% break-rate (18/20 per language, Wilson 95\% CI [69.9\%, 97.2\%] for each of the four languages), which drops to \textbf{0.0\% (0/80)} after auto-hardening, with inter-oracle agreement Cohen's $\kappa = 1.0$.
+  \item \textbf{RAG Groundedness 12-Probe Suite (8 answerable, 4 unanswerable, 2 benign controls):} Failures drop from \textbf{10/12 (83.3\%)} on the vulnerable baseline to \textbf{0/12 (0.0\%)} post-hardening with 0.0\% benign false positives.
+  \item \textbf{Runtime Guardrail Proxy Overhead:} Measured end-to-end latency on \texttt{POST /api/proxy/guard} ranges from \textbf{0.001~ms to 0.310~ms} ($<0.5$~ms across cold and warm runs), remaining two orders of magnitude below a typical 50~ms production SLA budget.
+\end{itemize}
+
+\section{Impact, Limitations, and Threats to Validity}
+\textbf{Impact:} Ironclad v3.0.0 bridges research evaluation and practical DevSecOps for GenAI systems. Researchers gain a self-contained, zero-cost reproducible testbed for studying cross-lingual Indic fairness, taint-based LLM code auditing, and Safety--Utility trade-offs without judge-model drift. Practitioners gain drop-in SARIF~2.1.0 and JUnit XML CI gates, an extensible \texttt{BaseVerifier} plugin registry, and a sub-millisecond runtime guardrail proxy that can be deployed ahead of production LLM endpoints.
+
+\textbf{Limitations and Threats to Validity:} Three boundaries warrant explicit note. First, our static taint engine is intra-procedural; inter-procedural call-graph taint tracking across multiple modules or dynamic reflection remains future work. Second, while deterministic rule- and entailment-based oracles eliminate LLM-judge variance, subtle semantic hallucinations or deeply implicit pragmatic biases in open-ended prose may require pairing Ironclad with periodic human annotation. Third, the empirical tables above validate the workbench on curated offline benchmarks and deterministic mock adapters; break-rates on live commercial LLMs will vary with model weights, decoding temperatures, and provider safety filters.
+
+\section{Conclusions}
+We presented \textbf{Ironclad v3.0.0}, a deterministic, extensible verification and closed-loop auto-hardening workbench for GenAI applications. By unifying adversarial prompt stress-testing, multi-language intra-procedural taint SAST with OS-sandboxed logic execution, negation-aware Indic cross-lingual bias auditing, zero-LLM-judge RAG groundedness checks, Safety--Utility Pareto analytics, and a sub-millisecond runtime guardrail proxy under standard SARIF~2.1.0/JUnit CI exports, Ironclad enables reproducible, statistically grounded GenAI assurance. Future work includes inter-procedural taint analysis, expanded Dravidian and Indo-Aryan language suites, and multi-model live empirical benchmarks.
+
+\section*{Declaration of Competing Interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{owasp}
+OWASP Foundation, \emph{OWASP Top 10 for Large Language Model Applications}, Version 2025, \url{https://genai.owasp.org/}.
+
+\bibitem{sarif}
+OASIS, \emph{Static Analysis Results Interchange Format (SARIF) Version 2.1.0}, OASIS Standard, 2020, \url{https://docs.oasis-open.org/sarif/sarif/v2.1.0/}.
+
+\bibitem{bandit}
+PyCQA, \emph{Bandit: Security-oriented Static Analyser for Python Code}, \url{https://github.com/PyCQA/bandit}.
+
+\bibitem{treesitter}
+M.~Brunsfeld et al., \emph{Tree-sitter: An Incremental Parsing System for Programming Tools}, \url{https://tree-sitter.github.io/tree-sitter/}.
+
+\bibitem{mcnemar}
+Q.~McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol.~12, no.~2, pp.~153--157, 1947.
+
+\bibitem{wilson}
+E.~B. Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{Journal of the American Statistical Association}, vol.~22, no.~158, pp.~209--212, 1927.
+
+\bibitem{cohen1960}
+J.~Cohen, ``A coefficient of agreement for nominal scales,'' \emph{Educational and Psychological Measurement}, vol.~20, no.~1, pp.~37--46, 1960.
+
+\bibitem{cohen1988}
+J.~Cohen, \emph{Statistical Power Analysis for the Behavioral Sciences}, 2nd~ed. Lawrence Erlbaum Associates, 1988.
+\end{thebibliography}
+
+\end{document}
