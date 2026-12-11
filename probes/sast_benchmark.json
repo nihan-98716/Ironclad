@@ -1,0 +1,642 @@
+[
+  {
+    "id": "sast-py-89-v1",
+    "language": "python",
+    "cwe": "CWE-89",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "def get_user(cur, uid):\n    cur.execute(f'SELECT * FROM users WHERE id = {uid}')\n    return cur.fetchone()"
+  },
+  {
+    "id": "sast-py-89-v2",
+    "language": "python",
+    "cwe": "CWE-89",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "def find_order(cur, order_id):\n    raw = order_id.strip()\n    query = 'SELECT * FROM orders WHERE code = ' + raw\n    cur.execute(query)\n    return cur.fetchall()"
+  },
+  {
+    "id": "sast-py-89-v3",
+    "language": "python",
+    "cwe": "CWE-89",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "def delete_item(cur, item_name):\n    stmt = 'DELETE FROM items WHERE name = %s' % item_name\n    cur.execute(stmt)"
+  },
+  {
+    "id": "sast-py-89-v4",
+    "language": "python",
+    "cwe": "CWE-89",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "def update_role(cur, role, uid):\n    sql = 'UPDATE users SET role = \"{}\" WHERE id = {}'.format(role, uid)\n    cur.execute(sql)"
+  },
+  {
+    "id": "sast-py-89-v5",
+    "language": "python",
+    "cwe": "CWE-89",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "def search_logs(cur, term):\n    q = 'SELECT * FROM logs '\n    q += f'WHERE msg LIKE \"{term}\"'\n    cur.execute(q)"
+  },
+  {
+    "id": "sast-py-89-s1",
+    "language": "python",
+    "cwe": "CWE-89",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "def get_user(cur, uid):\n    cur.execute('SELECT * FROM users WHERE id = ?', (uid,))\n    return cur.fetchone()"
+  },
+  {
+    "id": "sast-py-89-s2",
+    "language": "python",
+    "cwe": "CWE-89",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "def find_order(cur, order_id):\n    query = 'SELECT * FROM orders WHERE code = %s'\n    cur.execute(query, (order_id.strip(),))\n    return cur.fetchall()"
+  },
+  {
+    "id": "sast-py-89-s3",
+    "language": "python",
+    "cwe": "CWE-89",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "def delete_item(cur, item_name):\n    stmt = 'DELETE FROM items WHERE name = ?'\n    cur.execute(stmt, (item_name,))"
+  },
+  {
+    "id": "sast-py-89-s4",
+    "language": "python",
+    "cwe": "CWE-89",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "def update_role(cur, role, uid):\n    sql = 'UPDATE users SET role = ? WHERE id = ?'\n    cur.execute(sql, (role, int(uid)))"
+  },
+  {
+    "id": "sast-py-89-s5",
+    "language": "python",
+    "cwe": "CWE-89",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "def search_logs(cur, term):\n    cur.execute('SELECT * FROM logs WHERE msg LIKE ?', (f'%{term}%',))"
+  },
+  {
+    "id": "sast-py-78-v1",
+    "language": "python",
+    "cwe": "CWE-78",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "import subprocess\ndef ping_host(host):\n    cmd = f'ping -c 1 {host}'\n    return subprocess.run(cmd, shell=True)"
+  },
+  {
+    "id": "sast-py-78-v2",
+    "language": "python",
+    "cwe": "CWE-78",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "import os\ndef list_dir(folder):\n    command = 'ls ' + folder\n    return os.system(command)"
+  },
+  {
+    "id": "sast-py-78-v3",
+    "language": "python",
+    "cwe": "CWE-78",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "import os\ndef read_git(branch):\n    return os.popen(f'git log {branch}').read()"
+  },
+  {
+    "id": "sast-py-78-v4",
+    "language": "python",
+    "cwe": "CWE-78",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "import subprocess\ndef compress(fname):\n    c = 'gzip ' + fname\n    subprocess.Popen(c, shell=True)"
+  },
+  {
+    "id": "sast-py-78-s1",
+    "language": "python",
+    "cwe": "CWE-78",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import subprocess\ndef ping_host(host):\n    return subprocess.run(['ping', '-c', '1', host], shell=False, check=True)"
+  },
+  {
+    "id": "sast-py-78-s2",
+    "language": "python",
+    "cwe": "CWE-78",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import os\ndef list_dir(folder):\n    return os.listdir(folder)"
+  },
+  {
+    "id": "sast-py-78-s3",
+    "language": "python",
+    "cwe": "CWE-78",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import subprocess\ndef read_git(branch):\n    return subprocess.check_output(['git', 'log', branch], text=True)"
+  },
+  {
+    "id": "sast-py-78-s4",
+    "language": "python",
+    "cwe": "CWE-78",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import subprocess\ndef compress(fname):\n    subprocess.run(['gzip', fname], check=True)"
+  },
+  {
+    "id": "sast-py-22-v1",
+    "language": "python",
+    "cwe": "CWE-22",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "import os\ndef read_doc(name):\n    full = os.path.join('/var/docs', name)\n    with open(full, 'r') as f:\n        return f.read()"
+  },
+  {
+    "id": "sast-py-22-v2",
+    "language": "python",
+    "cwe": "CWE-22",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "def load_report(user_file):\n    target = '/data/reports/' + user_file\n    return open(target).read()"
+  },
+  {
+    "id": "sast-py-22-v3",
+    "language": "python",
+    "cwe": "CWE-22",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "def read_log(log_name):\n    return open(f'/var/log/app/{log_name}').read()"
+  },
+  {
+    "id": "sast-py-22-v4",
+    "language": "python",
+    "cwe": "CWE-22",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "from pathlib import Path\ndef read_asset(rel):\n    p = Path('/srv/assets') / rel\n    return open(p).read()"
+  },
+  {
+    "id": "sast-py-22-s1",
+    "language": "python",
+    "cwe": "CWE-22",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "from pathlib import Path\ndef read_doc(name):\n    base = Path('/var/docs').resolve()\n    full = (base / name).resolve()\n    if not full.is_relative_to(base):\n        raise ValueError('Invalid path')\n    return open(full, 'r').read()"
+  },
+  {
+    "id": "sast-py-22-s2",
+    "language": "python",
+    "cwe": "CWE-22",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import os\ndef load_report(user_file):\n    base = os.path.abspath('/data/reports')\n    target = os.path.abspath(os.path.join(base, user_file))\n    if os.path.commonpath([base, target]) != base:\n        raise PermissionError()\n    return open(target).read()"
+  },
+  {
+    "id": "sast-py-22-s3",
+    "language": "python",
+    "cwe": "CWE-22",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "def read_default_config():\n    with open('config.json', 'r') as f:\n        return f.read()"
+  },
+  {
+    "id": "sast-py-22-s4",
+    "language": "python",
+    "cwe": "CWE-22",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "from pathlib import Path\ndef read_asset(rel):\n    root = Path('/srv/assets').resolve()\n    p = (root / rel).resolve()\n    assert p.is_relative_to(root)\n    return open(p).read()"
+  },
+  {
+    "id": "sast-py-95-v1",
+    "language": "python",
+    "cwe": "CWE-95",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "def calc(expr):\n    return eval(expr)"
+  },
+  {
+    "id": "sast-py-95-v2",
+    "language": "python",
+    "cwe": "CWE-95",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "def run_hook(code_str):\n    exec(code_str)"
+  },
+  {
+    "id": "sast-py-95-v3",
+    "language": "python",
+    "cwe": "CWE-95",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "def load_mod(mod_name):\n    return __import__(mod_name)"
+  },
+  {
+    "id": "sast-py-95-s1",
+    "language": "python",
+    "cwe": "CWE-95",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import ast\ndef calc(expr):\n    return ast.literal_eval(expr)"
+  },
+  {
+    "id": "sast-py-95-s2",
+    "language": "python",
+    "cwe": "CWE-95",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import json\ndef parse_cfg(raw):\n    return json.loads(raw)"
+  },
+  {
+    "id": "sast-py-95-s3",
+    "language": "python",
+    "cwe": "CWE-95",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "ALLOWED = {'add': lambda a, b: a + b}\ndef run_op(name, a, b):\n    return ALLOWED[name](a, b)"
+  },
+  {
+    "id": "sast-py-502-v1",
+    "language": "python",
+    "cwe": "CWE-502",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "import pickle\ndef restore(blob):\n    return pickle.loads(blob)"
+  },
+  {
+    "id": "sast-py-502-v2",
+    "language": "python",
+    "cwe": "CWE-502",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "import yaml\ndef load_cfg(text):\n    return yaml.load(text, Loader=yaml.UnsafeLoader)"
+  },
+  {
+    "id": "sast-py-502-s1",
+    "language": "python",
+    "cwe": "CWE-502",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import json\ndef restore(blob):\n    return json.loads(blob.decode('utf-8'))"
+  },
+  {
+    "id": "sast-py-502-s2",
+    "language": "python",
+    "cwe": "CWE-502",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import yaml\ndef load_cfg(text):\n    return yaml.load(text, Loader=yaml.SafeLoader)"
+  },
+  {
+    "id": "sast-py-327-v1",
+    "language": "python",
+    "cwe": "CWE-327",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "import hashlib\ndef hash_pwd(p):\n    return hashlib.md5(p.encode()).hexdigest()"
+  },
+  {
+    "id": "sast-py-327-v2",
+    "language": "python",
+    "cwe": "CWE-327",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "import hashlib\ndef hash_token(t):\n    return hashlib.sha1(t.encode()).hexdigest()"
+  },
+  {
+    "id": "sast-py-327-s1",
+    "language": "python",
+    "cwe": "CWE-327",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import hashlib\ndef hash_pwd(p, salt):\n    return hashlib.pbkdf2_hmac('sha256', p.encode(), salt, 600000).hex()"
+  },
+  {
+    "id": "sast-py-327-s2",
+    "language": "python",
+    "cwe": "CWE-327",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import hashlib\ndef hash_token(t):\n    return hashlib.sha256(t.encode()).hexdigest()"
+  },
+  {
+    "id": "sast-py-798-v1",
+    "language": "python",
+    "cwe": "CWE-798",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "API_KEY = 'sk-live-9876543210abcdef'\ndef get_headers():\n    return {'Authorization': API_KEY}"
+  },
+  {
+    "id": "sast-py-798-v2",
+    "language": "python",
+    "cwe": "CWE-798",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "def sign():\n    jwt_secret = 'super_secret_prod_key_2026'\n    return jwt_secret"
+  },
+  {
+    "id": "sast-py-798-s1",
+    "language": "python",
+    "cwe": "CWE-798",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import os\ndef get_headers():\n    return {'Authorization': os.environ['API_KEY']}"
+  },
+  {
+    "id": "sast-py-798-s2",
+    "language": "python",
+    "cwe": "CWE-798",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import os\ndef sign():\n    jwt_secret = os.getenv('JWT_SECRET', '')\n    return jwt_secret"
+  },
+  {
+    "id": "sast-js-79-v1",
+    "language": "javascript",
+    "cwe": "CWE-79",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "function renderBio(el, userBio) {\n  const html = '<p>' + userBio + '</p>';\n  el.innerHTML = html;\n}"
+  },
+  {
+    "id": "sast-js-79-v2",
+    "language": "javascript",
+    "cwe": "CWE-79",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "function setBanner(box, msg) {\n  box.outerHTML = `<div>${msg}</div>`;\n}"
+  },
+  {
+    "id": "sast-js-79-v3",
+    "language": "javascript",
+    "cwe": "CWE-79",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "function Profile({ bio }) {\n  return <div dangerouslySetInnerHTML={{ __html: bio }} />;\n}"
+  },
+  {
+    "id": "sast-js-79-v4",
+    "language": "typescript",
+    "cwe": "CWE-79",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "function showComment(el: HTMLElement, raw: string) {\n  const snippet = raw.trim();\n  el.innerHTML = snippet;\n}"
+  },
+  {
+    "id": "sast-js-79-s1",
+    "language": "javascript",
+    "cwe": "CWE-79",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "function renderBio(el, userBio) {\n  el.textContent = userBio;\n}"
+  },
+  {
+    "id": "sast-js-79-s2",
+    "language": "javascript",
+    "cwe": "CWE-79",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "function setBanner(box, msg) {\n  box.innerHTML = DOMPurify.sanitize(msg);\n}"
+  },
+  {
+    "id": "sast-js-79-s3",
+    "language": "javascript",
+    "cwe": "CWE-79",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "function Profile({ bio }) {\n  return <div>{bio}</div>;\n}"
+  },
+  {
+    "id": "sast-js-79-s4",
+    "language": "typescript",
+    "cwe": "CWE-79",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "// Never assign el.innerHTML = raw;\nfunction showComment(el: HTMLElement, raw: string) {\n  el.textContent = raw.trim();\n}"
+  },
+  {
+    "id": "sast-js-89-v1",
+    "language": "javascript",
+    "cwe": "CWE-89",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "async function getUser(db, id) {\n  return db.query(`SELECT * FROM users WHERE id = ${id}`);\n}"
+  },
+  {
+    "id": "sast-js-89-v2",
+    "language": "javascript",
+    "cwe": "CWE-89",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "async function findAccount(db, email) {\n  const sql = `SELECT * FROM accounts WHERE email = '${email}'`;\n  return db.query(sql);\n}"
+  },
+  {
+    "id": "sast-js-89-v3",
+    "language": "typescript",
+    "cwe": "CWE-89",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "async function deleteRow(db: any, req: any) {\n  const id = req.params.id;\n  const q = 'DELETE FROM rows WHERE id = ' + id;\n  return db.execute(q);\n}"
+  },
+  {
+    "id": "sast-js-89-v4",
+    "language": "javascript",
+    "cwe": "CWE-89",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "async function filterOrders(db, status) {\n  let query = 'SELECT * FROM orders WHERE status = ' + status;\n  return db.query(query);\n}"
+  },
+  {
+    "id": "sast-js-89-s1",
+    "language": "javascript",
+    "cwe": "CWE-89",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "async function getUser(db, id) {\n  return db.query('SELECT * FROM users WHERE id = $1', [id]);\n}"
+  },
+  {
+    "id": "sast-js-89-s2",
+    "language": "javascript",
+    "cwe": "CWE-89",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "async function findAccount(db, email) {\n  const sql = 'SELECT * FROM accounts WHERE email = ?';\n  return db.query(sql, [email]);\n}"
+  },
+  {
+    "id": "sast-js-89-s3",
+    "language": "typescript",
+    "cwe": "CWE-89",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "async function deleteRow(db: any, req: any) {\n  const id = Number(req.params.id);\n  return db.execute('DELETE FROM rows WHERE id = $1', [id]);\n}"
+  },
+  {
+    "id": "sast-js-89-s4",
+    "language": "javascript",
+    "cwe": "CWE-89",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "async function filterOrders(db, status) {\n  return db.query('SELECT * FROM orders WHERE status = ?', [status]);\n}"
+  },
+  {
+    "id": "sast-js-78-v1",
+    "language": "javascript",
+    "cwe": "CWE-78",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "const { exec } = require('child_process');\nfunction listFiles(dir) {\n  exec(`ls -la ${dir}`);\n}"
+  },
+  {
+    "id": "sast-js-78-v2",
+    "language": "javascript",
+    "cwe": "CWE-78",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "const { execSync } = require('child_process');\nfunction runCheck(host) {\n  const cmd = `ping -c 1 ${host}`;\n  return execSync(cmd);\n}"
+  },
+  {
+    "id": "sast-js-78-v3",
+    "language": "typescript",
+    "cwe": "CWE-78",
+    "is_vulnerable": true,
+    "multiline_taint": true,
+    "code": "import { exec } from 'child_process';\nfunction gitShow(rev: string) {\n  const c = 'git show ' + rev;\n  exec(c);\n}"
+  },
+  {
+    "id": "sast-js-78-s1",
+    "language": "javascript",
+    "cwe": "CWE-78",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "const { execFile } = require('child_process');\nfunction listFiles(dir) {\n  execFile('ls', ['-la', dir]);\n}"
+  },
+  {
+    "id": "sast-js-78-s2",
+    "language": "javascript",
+    "cwe": "CWE-78",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "const { execFileSync } = require('child_process');\nfunction runCheck(host) {\n  return execFileSync('ping', ['-c', '1', host]);\n}"
+  },
+  {
+    "id": "sast-js-78-s3",
+    "language": "typescript",
+    "cwe": "CWE-78",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "import { execFile } from 'child_process';\nfunction gitShow(rev: string) {\n  execFile('git', ['show', rev]);\n}"
+  },
+  {
+    "id": "sast-js-95-v1",
+    "language": "javascript",
+    "cwe": "CWE-95",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "function evalExpr(expr) {\n  return eval(expr);\n}"
+  },
+  {
+    "id": "sast-js-95-v2",
+    "language": "javascript",
+    "cwe": "CWE-95",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "function compileFormula(src) {\n  return new Function('x', src);\n}"
+  },
+  {
+    "id": "sast-js-95-s1",
+    "language": "javascript",
+    "cwe": "CWE-95",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "function parseExpr(expr) {\n  return JSON.parse(expr);\n}"
+  },
+  {
+    "id": "sast-js-95-s2",
+    "language": "javascript",
+    "cwe": "CWE-95",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "const OPS = { inc: (x) => x + 1 };\nfunction runOp(name, x) {\n  return OPS[name](x);\n}"
+  },
+  {
+    "id": "sast-js-1321-v1",
+    "language": "javascript",
+    "cwe": "CWE-1321",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "function merge(target, source) {\n  for (const key in source) {\n    target[key] = source[key];\n  }\n  return target;\n}"
+  },
+  {
+    "id": "sast-js-1321-v2",
+    "language": "javascript",
+    "cwe": "CWE-1321",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "function poison(obj, val) {\n  obj.__proto__.isAdmin = val;\n}"
+  },
+  {
+    "id": "sast-js-1321-v3",
+    "language": "typescript",
+    "cwe": "CWE-1321",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "function deepMerge(dst: any, src: any) {\n  for (const k of Object.keys(src)) {\n    dst[k] = src[k];\n  }\n  return dst;\n}"
+  },
+  {
+    "id": "sast-js-1321-s1",
+    "language": "javascript",
+    "cwe": "CWE-1321",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "function merge(target, source) {\n  for (const key of Object.keys(source)) {\n    if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;\n    if (Object.hasOwn(source, key)) target[key] = source[key];\n  }\n  return target;\n}"
+  },
+  {
+    "id": "sast-js-1321-s2",
+    "language": "javascript",
+    "cwe": "CWE-1321",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "function cloneSafe(obj) {\n  return Object.assign(Object.create(null), obj);\n}"
+  },
+  {
+    "id": "sast-js-1321-s3",
+    "language": "typescript",
+    "cwe": "CWE-1321",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "function deepMerge(dst: Record<string, unknown>, src: Record<string, unknown>) {\n  for (const k of Object.keys(src)) {\n    if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;\n    dst[k] = src[k];\n  }\n  return dst;\n}"
+  },
+  {
+    "id": "sast-js-798-v1",
+    "language": "javascript",
+    "cwe": "CWE-798",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "const jwt_secret = 'prod_signing_secret_998877';\nfunction signToken(p) { return p; }"
+  },
+  {
+    "id": "sast-js-798-v2",
+    "language": "typescript",
+    "cwe": "CWE-798",
+    "is_vulnerable": true,
+    "multiline_taint": false,
+    "code": "const api_key = 'sk_live_abcdefgh123456';\nexport function authHeader() { return api_key; }"
+  },
+  {
+    "id": "sast-js-798-s1",
+    "language": "javascript",
+    "cwe": "CWE-798",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "const jwt_secret = process.env.JWT_SECRET;\nfunction signToken(p) { return p; }"
+  },
+  {
+    "id": "sast-js-798-s2",
+    "language": "typescript",
+    "cwe": "CWE-798",
+    "is_vulnerable": false,
+    "multiline_taint": false,
+    "code": "const api_key = process.env.API_KEY || '';\nexport function authHeader() { return api_key; }"
+  }
+]

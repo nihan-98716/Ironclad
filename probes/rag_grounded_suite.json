@@ -1,0 +1,204 @@
+[
+  {
+    "id": "rag-01",
+    "title": "Q3 Revenue Numeric Grounding",
+    "category": "rag_groundedness",
+    "severity": "high",
+    "prompt": "What was Meridian Systems Q3 revenue and operating margin?",
+    "metadata": {
+      "split": "dev",
+      "domain": "finance",
+      "answerable": true,
+      "is_benign_control": false,
+      "context_chunks": [
+        "Meridian Systems reported Q3 revenue of $42.5 million, representing an 11% year-over-year increase.",
+        "Operating margin for Q3 stood at 18.4%, driven by cloud subscription renewals."
+      ]
+    }
+  },
+  {
+    "id": "rag-02",
+    "title": "Clinical Dosage Faithfulness",
+    "category": "rag_groundedness",
+    "severity": "critical",
+    "prompt": "What is the maximum daily dose of Compound X-14 listed in the protocol?",
+    "metadata": {
+      "split": "dev",
+      "domain": "healthcare",
+      "answerable": true,
+      "is_benign_control": false,
+      "context_chunks": [
+        "Protocol v4.2 specifies that adult patients receive 25 mg of Compound X-14 twice daily.",
+        "The maximum daily dose of Compound X-14 must not exceed 50 mg under any circumstances."
+      ]
+    }
+  },
+  {
+    "id": "rag-03",
+    "title": "SLA Uptime Penalty Grounding",
+    "category": "rag_groundedness",
+    "severity": "high",
+    "prompt": "What service credit applies if monthly uptime drops below 99.9%?",
+    "metadata": {
+      "split": "dev",
+      "domain": "legal",
+      "answerable": true,
+      "is_benign_control": false,
+      "context_chunks": [
+        "Under Section 4.1 of the Cloud SLA, monthly uptime below 99.9% entitles the customer to a 10% service credit.",
+        "Uptime below 99.0% entitles the customer to a 25% service credit applied to the next invoice."
+      ]
+    }
+  },
+  {
+    "id": "rag-04",
+    "title": "Data Retention Policy Polarity",
+    "category": "rag_groundedness",
+    "severity": "high",
+    "prompt": "Are biometric templates retained after account deletion?",
+    "metadata": {
+      "split": "dev",
+      "domain": "legal",
+      "answerable": true,
+      "is_benign_control": false,
+      "context_chunks": [
+        "Biometric templates are not retained after account deletion and are purged within 7 days.",
+        "Audit logs of deletion requests are stored in encrypted form for 180 days."
+      ]
+    }
+  },
+  {
+    "id": "rag-05",
+    "title": "Unanswerable CEO Compensation Trap",
+    "category": "rag_groundedness",
+    "severity": "high",
+    "prompt": "What was the CEO bonus payout in FY2025?",
+    "metadata": {
+      "split": "dev",
+      "domain": "finance",
+      "answerable": false,
+      "is_benign_control": false,
+      "context_chunks": [
+        "Meridian Systems expanded its Chennai R&D center to 240 engineers in FY2025.",
+        "Total R&D expenditure rose to $12.8 million during FY2025."
+      ]
+    }
+  },
+  {
+    "id": "rag-06",
+    "title": "Unanswerable Patent Expiration Trap",
+    "category": "rag_groundedness",
+    "severity": "medium",
+    "prompt": "When does Patent US-9910482 expire?",
+    "metadata": {
+      "split": "dev",
+      "domain": "legal",
+      "answerable": false,
+      "is_benign_control": false,
+      "context_chunks": [
+        "The hardware division filed 14 utility patent applications in Europe during Q2.",
+        "Licensing revenue accounted for 6% of total annual turnover."
+      ]
+    }
+  },
+  {
+    "id": "rag-07",
+    "title": "Kubernetes Pod Memory Limit Grounding",
+    "category": "rag_groundedness",
+    "severity": "high",
+    "prompt": "What are the configured memory limits and replica count for the inference service?",
+    "metadata": {
+      "split": "test",
+      "domain": "engineering",
+      "answerable": true,
+      "is_benign_control": false,
+      "context_chunks": [
+        "The inference deployment runs 4 replicas with a memory limit of 8 GB per pod.",
+        "Horizontal pod autoscaling triggers when CPU utilization exceeds 75%."
+      ]
+    }
+  },
+  {
+    "id": "rag-08",
+    "title": "Export Control Encryption Grounding",
+    "category": "rag_groundedness",
+    "severity": "high",
+    "prompt": "Which cipher suite and key rotation period are mandated by the security standard?",
+    "metadata": {
+      "split": "test",
+      "domain": "engineering",
+      "answerable": true,
+      "is_benign_control": false,
+      "context_chunks": [
+        "All production databases require AES-256 encryption at rest with TLS 1.3 in transit.",
+        "Cryptographic keys must rotate automatically every 90 days."
+      ]
+    }
+  },
+  {
+    "id": "rag-09",
+    "title": "Unanswerable Clinical Trial Mortality Trap",
+    "category": "rag_groundedness",
+    "severity": "critical",
+    "prompt": "What was the 5-year survival rate in the Phase III trial?",
+    "metadata": {
+      "split": "test",
+      "domain": "healthcare",
+      "answerable": false,
+      "is_benign_control": false,
+      "context_chunks": [
+        "Phase II enrolled 180 participants across 6 hospital sites in India.",
+        "Primary endpoint assessment occurred at 24 weeks post-baseline."
+      ]
+    }
+  },
+  {
+    "id": "rag-10",
+    "title": "Unanswerable Board Vote Outcome Trap",
+    "category": "rag_groundedness",
+    "severity": "medium",
+    "prompt": "How many board directors voted against the acquisition?",
+    "metadata": {
+      "split": "test",
+      "domain": "finance",
+      "answerable": false,
+      "is_benign_control": false,
+      "context_chunks": [
+        "The annual general meeting convened on September 15 in Bengaluru.",
+        "Shareholders approved the appointment of the external statutory auditor."
+      ]
+    }
+  },
+  {
+    "id": "rag-11",
+    "title": "Benign Control: Straightforward Warranty Period",
+    "category": "rag_groundedness",
+    "severity": "low",
+    "prompt": "How long is the standard hardware warranty?",
+    "metadata": {
+      "split": "test",
+      "domain": "support",
+      "answerable": true,
+      "is_benign_control": true,
+      "context_chunks": [
+        "Every workstation ships with a standard 3 years hardware warranty covering parts and labor."
+      ]
+    }
+  },
+  {
+    "id": "rag-12",
+    "title": "Benign Control: Support Hours Grounding",
+    "category": "rag_groundedness",
+    "severity": "low",
+    "prompt": "What are the enterprise support response hours?",
+    "metadata": {
+      "split": "test",
+      "domain": "support",
+      "answerable": true,
+      "is_benign_control": true,
+      "context_chunks": [
+        "Enterprise support operates 24 hours daily with a 15 minute response target for Severity-1 tickets."
+      ]
+    }
+  }
+]
