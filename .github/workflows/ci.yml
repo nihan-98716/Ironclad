@@ -1,0 +1,43 @@
+name: Ironclad Continuous Verification
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-and-reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js 18 (for JS/TS dynamic sandbox verification)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run full deterministic unit, stress, and research test suite
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Smoke-test CLI SARIF 2.1.0 & JUnit XML exporters
+        run: |
+          python -m backend.cli --provider mock --model mock-resilient-v2 \
+            --limit-per-category 1 --max-break-rate 0.5 --max-code-vuln-rate 0.5 \
+            --sarif-out /tmp/ci_report.sarif --junit-out /tmp/ci_report.junit.xml
+
+      - name: Smoke-test paper reproducibility pipeline (Mock Mode)
+        run: |
+          python reproduce_experiments.py --mode mock --limit-per-category 5 --out /tmp/ci_paper_artifacts
+          python reproduce_paper_tables.py --artifacts /tmp/ci_paper_artifacts
