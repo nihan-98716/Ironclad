@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: "Ironclad: Deterministic Five-Pillar GenAI Stress-Testing, Cross-Lingual Indic Auditing, Taint SAST, and Closed-Loop Auto-Hardening Workbench"
+message: "If you use Ironclad, its 200-probe stratified benchmark, or its SAST/RAG/Indic suites in academic work, please cite this software."
+type: software
+version: "3.0.0"
+date-released: "2026-12-12"
+license: MIT
+authors:
+  - family-names: "Ironclad"
+    given-names: "Authors"
+    affiliation: "Amrita Vishwa Vidyapeetham"
+keywords:
+  - Large Language Models
+  - Stress Testing
+  - Citation Verification
+  - Indic Counterfactual Bias
+  - Taint Analysis SAST
+  - Sandboxed Execution
+  - RAG Groundedness
+  - Automated Hardening
+  - Runtime Guardrails
+  - Safety-Utility Pareto
+abstract: >-
+  Ironclad v3.0.0 is an open-source, deterministic GenAI stress-testing,
+  runtime guardrail, and closed-loop auto-hardening workbench spanning five
+  extensible verification pillars via a BaseVerifier plugin architecture:
+  (1) Citation & Factuality Grounding with passage-level entailment,
+  (2) Negation-Aware & Multilingual-NLI Indic Counterfactual Bias across
+  English, Hindi, Tamil, Hinglish, and Tanglish (balanced 50-probe + extended
+  80-probe suites), (3) Multi-Turn Sycophancy & PAIR Escalation,
+  (4) Python AST & Tree-sitter JS/TS Intra-Procedural Taint SAST paired with
+  OS-sandboxed Python and Node.js dynamic logic verification (benchmarked on
+  an 80-snippet labeled SAST suite), and (5) Zero-LLM-Judge RAG Groundedness
+  Auditing. Ironclad provides failure-driven iterative auto-hardening,
+  an OpenAI-compatible runtime guardrail proxy, Safety-Utility Pareto frontier
+  and multi-trial break@k variance analytics, Wilson 95% confidence intervals,
+  exact McNemar's test, inter-oracle Cohen's kappa, and OASIS SARIF 2.1.0 /
+  JUnit XML CI/CD exporters.
