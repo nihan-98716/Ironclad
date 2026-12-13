@@ -85,7 +85,7 @@ Evaluating and hardening generative AI (GenAI) systems against prompt injection,
 \midrule
 C1 & Current code version & v3.0.0 \\
 C2 & Permanent link to code/repository & \texttt{[GitHub Repository URL / Zenodo DOI upon archival]} \\
-C3 & Permanent link to reproducible capsule & \texttt{scripts/reproduce\_experiments.py} and \texttt{scripts/reproduce\_paper\_tables.py} \\
+C3 & Permanent link to reproducible capsule & \texttt{reproduce\_experiments.py} and \texttt{reproduce\_paper\_tables.py} \\
 C4 & Legal Code License & MIT License \\
 C5 & Code versioning system used & git \\
 C6 & Software code languages, tools, and services used & Python 3.11+, JavaScript/TypeScript (Node.js 18+), FastAPI, Tree-sitter, SQLite, HTML5/Tailwind/Chart.js \\
@@ -181,7 +181,7 @@ VerifierRegistry.register(PIIEmailVerifier())
 In interactive mode, launching the FastAPI server (\texttt{uvicorn backend.main:app}) serves the web dashboard at \texttt{http://127.0.0.1:8000}, where users stream SSE audit runs, inspect taint-flow traces, trigger one-click Dev$\to$Test auto-hardening, and visualize the Safety--Utility Pareto frontier and multi-trial \texttt{break@k} curves in the v3 Research Drawer.
 
 \section{Empirical Evaluation and Verification}
-To verify software correctness and benchmark performance deterministically without external API variance, we executed the full unit/integration test suite and the bundled offline reproduction pipeline (\texttt{scripts/reproduce\_experiments.py} and \texttt{scripts/reproduce\_paper\_tables.py}) on Ironclad. All 13 test modules pass (\textbf{88/88 tests} in 23.3~s with zero \texttt{ResourceWarning}s), and all 21 REST/SSE endpoints were verified live over TCP.
+To verify software correctness and benchmark performance deterministically without external API variance, we executed the full unit/integration test suite and the bundled offline reproduction pipeline (\texttt{reproduce\_experiments.py} and \texttt{reproduce\_paper\_tables.py}) on Ironclad. All 13 test modules pass (\textbf{88/88 tests} in 23.3~s with zero \texttt{ResourceWarning}s), and all 21 REST/SSE endpoints were verified live over TCP.
 
 \textbf{Methodological Scope:} All quantitative metrics reported in Tables~\ref{tab:generalization}--\ref{tab:pareto} are measured deterministically against Ironclad's bundled offline mock target adapters (\texttt{mock/mock-vulnerable-v1} and \texttt{mock/mock-resilient-v2}) and curated micro-benchmarks. This guarantees 100\% bit-exact artifact reproducibility at zero API cost; evaluating commercial third-party LLMs requires supplying live provider credentials and is orthogonal to verifying the deterministic verification engine itself.
 
