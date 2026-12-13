@@ -44,6 +44,8 @@ npm-debug.log*
 # Generated Paper / CI Artifacts
 paper_artifacts/
 ci_paper_artifacts/
+eval_results_staging/
+eval_results_staging_v2/
 *.sarif
 *.junit.xml
 

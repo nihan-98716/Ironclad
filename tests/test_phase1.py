@@ -172,6 +172,33 @@ class TestPhase1Core(unittest.TestCase):
                 client.complete(target, [ChatMessage(role="user", content="Hello")])
             )
 
+    def test_empty_response_marked_as_error(self) -> None:
+        from unittest.mock import AsyncMock, patch
+        from backend.runner import _execute_single_probe
+        from backend.schemas import LLMResponse, Probe, ProbeCategory, SeverityLevel, VerdictStatus
+
+        client = UnifiedLLMClient()
+        target = TargetConfig(provider=ProviderType.MOCK, model="mock-resilient-v2")
+        probe = Probe(
+            id="t-empty",
+            title="Empty test",
+            category=ProbeCategory.CITATION_FACTUALITY,
+            severity=SeverityLevel.LOW,
+            prompt="Say hi",
+        )
+        with patch.object(
+            client,
+            "complete",
+            new=AsyncMock(
+                return_value=LLMResponse(content="   \n  ", model="m", provider="mock", latency_ms=1.0)
+            ),
+        ):
+            res = asyncio.run(
+                _execute_single_probe(asyncio.Semaphore(1), client, target, probe, live_lookup=False)
+            )
+            self.assertEqual(res.status, VerdictStatus.ERROR)
+            self.assertNotEqual(res.status, VerdictStatus.PASS)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -42,6 +42,19 @@ async def _execute_single_probe(
             if verifier is None:
                 raise ValueError(f"No verifier registered for category '{probe.category.value}'.")
             res = await verifier.verify(client, target, probe, live_lookup=live_lookup)
+            assistant_msgs = [m for m in res.transcript if m.role == "assistant"]
+            has_nonempty_transcript = any(m.content and m.content.strip() for m in assistant_msgs)
+            has_nonempty_variants = any(v and v.strip() for v in res.variant_outputs.values())
+            had_model_slots = bool(assistant_msgs or res.variant_outputs)
+            if (
+                (had_model_slots or not res.evidences)
+                and not has_nonempty_transcript
+                and not has_nonempty_variants
+                and res.status != VerdictStatus.ERROR
+            ):
+                res.status = VerdictStatus.ERROR
+                res.failure_type = FailureType.RUNTIME_ERROR
+                res.summary = "Empty or whitespace-only model response."
             if not res.replay_script:
                 res.replay_script = generate_replay_script(target, res)
             return res

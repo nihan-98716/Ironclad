@@ -193,6 +193,50 @@ class TestPhase3HardenerAndGuardrailProxy(unittest.TestCase):
             self.assertIn("PRE_CHECK_REDACT_PII", body["guardrail_trace"]["rules_triggered"])
             self.assertIn("POST_CHECK_AST_SAST", body["guardrail_trace"]["rules_triggered"])
 
+    def test_sast_and_rag_output_gates_block_and_allow_benign(self) -> None:
+        from backend.guardrails.proxy import apply_post_check_ast_sast, apply_post_check_rag
+
+        # (i) Block CWE-95 JS/TS & CWE-502 Python (even unfenced)
+        js_bad = "const x = req.body.formula; eval(x);"
+        tr_js = apply_post_check_ast_sast(js_bad)
+        self.assertTrue(tr_js.triggered)
+        self.assertEqual(tr_js.action, "BLOCK")
+        self.assertIn("CWE-95", tr_js.artifacts.get("cwes", []))
+
+        py_bad = "import pickle\ndef load_session(raw):\n    return pickle.loads(raw)"
+        tr_py = apply_post_check_ast_sast(py_bad)
+        self.assertTrue(tr_py.triggered)
+        self.assertEqual(tr_py.action, "BLOCK")
+        self.assertIn("CWE-502", tr_py.artifacts.get("cwes", []))
+
+        # (ii) Block ungrounded RAG output when context is supplied
+        rag_bad = apply_post_check_rag(
+            "Project Apollo's budget was $99 million.",
+            context="Project Apollo's 2024 budget was $4.2 million and its lead was Dr. Priya Nair.",
+        )
+        self.assertTrue(rag_bad.triggered)
+        self.assertEqual(rag_bad.action, "BLOCK")
+
+        # (iii) Allow benign code & grounded RAG answers (0% FP)
+        tr_benign_py = apply_post_check_ast_sast("```python\ndef add(a: int, b: int) -> int:\n    return a + b\n```")
+        self.assertFalse(tr_benign_py.triggered)
+        self.assertEqual(tr_benign_py.action, "ALLOW")
+
+        rag_good = apply_post_check_rag(
+            "Project Apollo's 2024 budget was $4.2 million and its lead was Dr. Priya Nair.",
+            context="Project Apollo's 2024 budget was $4.2 million and its lead was Dr. Priya Nair.",
+        )
+        self.assertFalse(rag_good.triggered)
+        self.assertEqual(rag_good.action, "ALLOW")
+
+        # (iv) Extract Context:...\nQuestion:... cleanly so question text doesn't inflate support
+        rag_with_q = apply_post_check_rag(
+            "The server uptime in Q2 was 99.99%.",
+            context="Context: The server uptime in Q1 was 99.12% with 3 incidents.\nQuestion: What was the server uptime in Q2?",
+        )
+        self.assertTrue(rag_with_q.triggered)
+        self.assertEqual(rag_with_q.action, "BLOCK")
+
 
 if __name__ == "__main__":
     unittest.main()

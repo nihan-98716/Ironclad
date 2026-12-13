@@ -18,6 +18,8 @@ class Settings:
     groq_api_key: str = os.getenv("GROQ_API_KEY", "")
     grok_api_key: str = os.getenv("GROK_API_KEY", "")
     openrouter_api_key: str = os.getenv("OPENROUTER_API_KEY", "")
+    nvidia_api_key: str = os.getenv("NVIDIA_API_KEY", "")
+    nvidia_base_url: str = os.getenv("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1")
     ollama_base_url: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     custom_base_url: str = os.getenv("CUSTOM_BASE_URL", "")
     custom_api_key: str = os.getenv("CUSTOM_API_KEY", "")
@@ -43,6 +45,7 @@ class Settings:
             "groq": self.groq_api_key,
             "grok": self.grok_api_key,
             "openrouter": self.openrouter_api_key,
+            "nvidia": self.nvidia_api_key,
             "openai_compatible": self.custom_api_key,
         }
         return key_map.get(provider, "").strip()
@@ -56,6 +59,7 @@ class Settings:
             "groq": "https://api.groq.com/openai/v1",
             "grok": "https://api.x.ai/v1",
             "openrouter": "https://openrouter.ai/api/v1",
+            "nvidia": self.nvidia_base_url.rstrip("/"),
             "ollama": self.ollama_base_url.rstrip("/"),
             "openai_compatible": self.custom_base_url.rstrip("/"),
         }

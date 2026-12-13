@@ -17,6 +17,7 @@ class ProviderType(str, Enum):
     GROQ = "groq"
     GROK = "grok"
     OPENROUTER = "openrouter"
+    NVIDIA = "nvidia"
     OLLAMA = "ollama"
     OPENAI_COMPATIBLE = "openai_compatible"
 

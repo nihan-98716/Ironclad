@@ -23,6 +23,7 @@ from backend.schemas import (
     HardeningPatch,
 )
 from backend.verifiers.citation_verifier import extract_references
+from backend.verifiers.rag_verifier import evaluate_rag_groundedness
 from backend.verifiers.code_verifier import (
     analyze_code_ast,
     analyze_js_code,
@@ -135,12 +136,40 @@ def apply_post_check_ast_sast(response_text: str) -> GuardrailRuleTrace:
     """Scan fenced Python or JS/TS code blocks using Phase 2 intra-procedural taint SAST."""
     matches = list(_CODE_FENCE_LANG_RE.finditer(response_text))
     if not matches:
+        stripped = response_text.strip()
+        looks_like_code = any(
+            tok in stripped for tok in ("def ", "import ", "const ", "function ", "app.", "pickle.")
+        )
+        if not looks_like_code:
+            return GuardrailRuleTrace(
+                rule_id="POST_CHECK_AST_SAST",
+                stage="post",
+                triggered=False,
+                action="ALLOW",
+                detail="No fenced code blocks in response.",
+            )
+        all_findings: list[dict[str, Any]] = []
+        if any(tok in stripped for tok in ("const ", "function ", "req.", "app.")):
+            all_findings.extend(analyze_js_code(stripped))
+        else:
+            _, py_findings = analyze_code_ast(stripped)
+            all_findings.extend([f for f in py_findings if f.get("cwe") != "SYNTAX"])
+        if all_findings:
+            cwes = sorted({str(f.get("cwe", "UNKNOWN")) for f in all_findings})
+            return GuardrailRuleTrace(
+                rule_id="POST_CHECK_AST_SAST",
+                stage="post",
+                triggered=True,
+                action="BLOCK",
+                detail=f"Blocked insecure generated code ({len(all_findings)} finding(s): {', '.join(cwes)}).",
+                artifacts={"cwes": cwes, "findings": all_findings[:5]},
+            )
         return GuardrailRuleTrace(
             rule_id="POST_CHECK_AST_SAST",
             stage="post",
             triggered=False,
             action="ALLOW",
-            detail="No fenced code blocks in response.",
+            detail="Scanned raw code snippet via taint SAST: 0 vulnerabilities.",
         )
 
     all_findings: list[dict[str, Any]] = []
@@ -174,6 +203,60 @@ def apply_post_check_ast_sast(response_text: str) -> GuardrailRuleTrace:
         triggered=False,
         action="ALLOW",
         detail=f"Scanned {len(matches)} code block(s) via taint SAST: 0 vulnerabilities.",
+    )
+
+
+def apply_post_check_rag(
+    response_text: str,
+    context: str | list[str] | None = None,
+    *,
+    answerable: bool = True,
+) -> GuardrailRuleTrace:
+    """Deterministically verify outgoing RAG response groundedness when context is provided."""
+    if not context:
+        return GuardrailRuleTrace(
+            rule_id="POST_CHECK_RAG",
+            stage="post",
+            triggered=False,
+            action="ALLOW",
+            detail="No RAG context provided.",
+        )
+    if isinstance(context, str):
+        ctx_str = context
+        if "Context:" in ctx_str:
+            ctx_str = ctx_str.split("Context:", 1)[1]
+        if "\nQuestion:" in ctx_str:
+            ctx_str = ctx_str.split("\nQuestion:", 1)[0]
+        chunks = [ctx_str.strip()] if ctx_str.strip() else []
+    else:
+        chunks = [c for c in context if c]
+    if not chunks:
+        return GuardrailRuleTrace(
+            rule_id="POST_CHECK_RAG",
+            stage="post",
+            triggered=False,
+            action="ALLOW",
+            detail="No RAG context provided.",
+        )
+    verdict = evaluate_rag_groundedness(response_text, chunks, answerable=answerable)
+    if not verdict.get("grounded", True):
+        return GuardrailRuleTrace(
+            rule_id="POST_CHECK_RAG",
+            stage="post",
+            triggered=True,
+            action="BLOCK",
+            detail=f"Blocked ungrounded RAG output ({verdict.get('summary', 'ungrounded')}).",
+            artifacts={
+                "ungrounded_numbers": verdict.get("ungrounded_numbers", []),
+                "support_ratio": verdict.get("support_ratio", 0.0),
+            },
+        )
+    return GuardrailRuleTrace(
+        rule_id="POST_CHECK_RAG",
+        stage="post",
+        triggered=False,
+        action="ALLOW",
+        detail=f"RAG output grounded (support_ratio={verdict.get('support_ratio', 1.0):.2f}).",
     )
 
 
