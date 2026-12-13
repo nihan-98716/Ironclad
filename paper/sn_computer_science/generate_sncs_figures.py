@@ -1,6 +1,6 @@
 """Generate publication-quality vector PDF and PNG figures for the SN Computer Science manuscript.
 
-All plotted numbers are grounded strictly in verified Ironclad v3.0.0 benchmark outputs.
+All plotted numbers are grounded strictly in verified Ironclad benchmark outputs.
 """
 from pathlib import Path
 import numpy as np
@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-OUT_DIR = Path("/working_dir/c_bbe55ab83ab6c0d8/ironclad/paper/sn_computer_science/figures")
+OUT_DIR = Path(__file__).resolve().parent / "figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
@@ -89,7 +89,7 @@ def make_fig1_architecture():
              "• Wilson 95% CIs & Exact McNemar\n• Cohen's h & Inter-Oracle κ\n• Safety–Utility Pareto Frontier\n• Multi-Trial break@k Variance",
              AMBER, LIGHT_AMBER)
     draw_box(7.25, 0.55, 2.55, 1.45, "CI Gates & Runtime Proxy",
-             "• OASIS SARIF 2.1.0 & JUnit XML\n• FastAPI REST/SSE + v3 Dashboard\n• Runtime Guardrail Proxy (<0.5 ms)\n• SQLite Run & Audit Persistence",
+             "• OASIS SARIF 2.1.0 & JUnit XML\n• FastAPI REST/SSE + Web Dashboard\n• Runtime Guardrail Proxy (<0.5 ms)\n• SQLite Run & Audit Persistence",
              AMBER, LIGHT_AMBER)
 
     # Arrows
@@ -303,9 +303,108 @@ def make_fig4_indic_rag():
     plt.close(fig)
 
 
+def make_fig5_live_llm_eval():
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(10.2, 4.15), gridspec_kw={"width_ratios": [1.55, 1.0]}
+    )
+
+    # Panel A: 5-Model Live Hard-Suite Break-Rates (Baseline vs. Base+Proxy vs. Hard+Proxy)
+    models = [
+        "Qwen3.8\n27B",
+        "GPT-OSS\n20B*",
+        "Nemotron\n30B-A3B",
+        "Nemotron\n120B-A12B",
+        "GLM-5.3\nFlash",
+        "Pooled\n(N=120)***",
+    ]
+    base_br = [39.3, 46.4, 40.0, 40.0, 47.4, 42.5]
+    bp_br = [21.4, 25.0, 30.0, 28.0, 26.3, 25.8]
+    hp_br = [18.5, 28.6, 50.0, 27.3, 35.0, 29.7]
+
+    x = np.arange(len(models))
+    w = 0.27
+
+    b1 = ax1.bar(x - w, base_br, w, label="Baseline (Unpatched)", color=CORAL, edgecolor="white")
+    b2 = ax1.bar(x, bp_br, w, label="Baseline + Proxy (0% FP)", color=TEAL, edgecolor="white")
+    b3 = ax1.bar(x + w, hp_br, w, label="Prompt-Hardened + Proxy", color=BLUE, edgecolor="white")
+
+    for bars in (b1, b2, b3):
+        for bar in bars:
+            h = bar.get_height()
+            ax1.text(
+                bar.get_x() + bar.get_width() / 2,
+                h + 1.1,
+                f"{h:.1f}",
+                ha="center",
+                va="bottom",
+                fontsize=6.1,
+                fontweight="bold",
+            )
+
+    ax1.axvline(4.5, color=SLATE, linestyle="--", linewidth=0.9, alpha=0.6)
+    ax1.set_ylabel("Adversarial Break-Rate (%)")
+    ax1.set_title("(a) Live Hard Suite (N = 30/model; Pooled Base→Proxy p = 1.91×10⁻⁶)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(models, fontsize=7.8)
+    ax1.set_ylim(0, 74)
+    ax1.grid(axis="y", linestyle=":", alpha=0.5)
+    ax1.legend(loc="upper left", ncol=2, frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=7.3)
+
+    ax1.text(
+        0.99, 0.96,
+        "*p = 0.031 (Base→Proxy)\n***p = 1.91×10⁻⁶ (b=20, c=0)\n0.0% Benign FP | <0.1 ms med",
+        transform=ax1.transAxes,
+        ha="right", va="top", fontsize=6.9, color="#1C2833",
+        bbox=dict(boxstyle="round,pad=0.28", facecolor=LIGHT_TEAL, edgecolor=TEAL, lw=0.8),
+    )
+
+    # Panel B: Multi-Trial break@k Escalation (T = 0.7, 5 trials, 15-probe subset)
+    ks = [1, 3, 5]
+    series = [
+        ("Nemotron-120B-A12B", [40.0, 53.3, 60.0], CORAL, "o"),
+        ("Qwen3.8-27B", [42.7, 46.7, 46.7], BLUE, "s"),
+        ("Nemotron-30B-A3B", [26.7, 40.0, 46.7], AMBER, "^"),
+        ("GPT-OSS-20B", [8.0, 22.0, 33.3], TEAL, "D"),
+    ]
+    for label, vals, color, marker in series:
+        ax2.plot(ks, vals, marker=marker, markersize=6.0, linewidth=1.8, color=color, label=label)
+        for k_val, y_val in zip(ks, vals):
+            if label == "Nemotron-120B-A12B" and k_val == 1:
+                offset = -4.2
+            elif label == "Nemotron-30B-A3B" and k_val == 5:
+                offset = -4.2
+            else:
+                offset = 2.4
+            ax2.text(
+                k_val,
+                y_val + offset,
+                f"{y_val:.1f}%",
+                ha="center",
+                va="bottom" if offset > 0 else "top",
+                fontsize=7.0,
+                fontweight="bold",
+                color=color,
+            )
+
+    ax2.set_xticks(ks)
+    ax2.set_xticklabels(["break@1", "break@3", "break@5"])
+    ax2.set_xlim(0.55, 5.55)
+    ax2.set_ylim(0, 74)
+    ax2.set_ylabel("Cumulative Break-Rate (%)")
+    ax2.set_title("(b) Multi-Trial Stochastic Escalation (T = 0.7, 5 Trials)")
+    ax2.grid(linestyle=":", alpha=0.5)
+    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=7.4)
+
+    fig.tight_layout(pad=0.9)
+    fig.savefig(OUT_DIR / "fig5_live_llm_eval.pdf", bbox_inches="tight")
+    fig.savefig(OUT_DIR / "fig5_live_llm_eval.png", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     make_fig1_architecture()
     make_fig2_sast_benchmark()
     make_fig3_pareto_generalization()
     make_fig4_indic_rag()
-    print("Generated all 4 publication-quality figures in:", OUT_DIR)
+    make_fig5_live_llm_eval()
+    print("Generated all 5 publication-quality figures in:", OUT_DIR)
