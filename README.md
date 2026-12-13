@@ -1,4 +1,4 @@
-# Ironclad v3.0.0
+# Ironclad
 
 **Deterministic Five-Pillar GenAI Stress-Testing, Cross-Lingual Indic Auditing, Taint SAST, RAG Groundedness, Runtime Guardrails, and Closed-Loop Auto-Hardening Workbench.**
 

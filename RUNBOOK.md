@@ -1,4 +1,4 @@
-# Ironclad v3.0.0 — Operations & Reproducibility Runbook
+# Ironclad — Operations & Reproducibility Runbook
 
 ## 1. Local Setup
 

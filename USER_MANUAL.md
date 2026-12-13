@@ -1,4 +1,4 @@
-# Ironclad v3.0.0 — User & Developer Manual
+# Ironclad — User & Developer Manual
 
 ## 1. Prerequisites & Installation
 

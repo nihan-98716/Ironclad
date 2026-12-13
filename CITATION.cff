@@ -21,7 +21,7 @@ keywords:
   - Runtime Guardrails
   - Safety-Utility Pareto
 abstract: >-
-  Ironclad v3.0.0 is an open-source, deterministic GenAI stress-testing,
+  Ironclad is an open-source, deterministic GenAI stress-testing,
   runtime guardrail, and closed-loop auto-hardening workbench spanning five
   extensible verification pillars via a BaseVerifier plugin architecture:
   (1) Citation & Factuality Grounding with passage-level entailment,
