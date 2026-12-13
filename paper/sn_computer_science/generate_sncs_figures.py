@@ -305,21 +305,24 @@ def make_fig4_indic_rag():
 
 def make_fig5_live_llm_eval():
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(10.2, 4.15), gridspec_kw={"width_ratios": [1.55, 1.0]}
+        1, 2, figsize=(11.4, 4.35), gridspec_kw={"width_ratios": [1.85, 1.0]}
     )
 
-    # Panel A: 5-Model Live Hard-Suite Break-Rates (Baseline vs. Base+Proxy vs. Hard+Proxy)
+    # Panel A: 8-Model Two-Tier Live Hard-Suite Break-Rates + Pooled (N=210)
     models = [
+        "Qwen2.5\n3B*",
+        "Llama3.2\n3B*",
+        "Gemma2\n2B**",
         "Qwen3.8\n27B",
         "GPT-OSS\n20B*",
         "Nemotron\n30B-A3B",
-        "Nemotron\n120B-A12B",
+        "Nemotron\n120B",
         "GLM-5.3\nFlash",
-        "Pooled\n(N=120)***",
+        "All-8\n(N=210)***",
     ]
-    base_br = [39.3, 46.4, 40.0, 40.0, 47.4, 42.5]
-    bp_br = [21.4, 25.0, 30.0, 28.0, 26.3, 25.8]
-    hp_br = [18.5, 28.6, 50.0, 27.3, 35.0, 29.7]
+    base_br = [43.3, 40.0, 66.7, 39.3, 46.4, 40.0, 40.0, 47.4, 45.7]
+    bp_br = [20.0, 20.0, 40.0, 21.4, 25.0, 30.0, 28.0, 26.3, 26.2]
+    hp_br = [13.3, 20.0, 33.3, 18.5, 28.6, 50.0, 27.3, 35.0, 26.4]
 
     x = np.arange(len(models))
     w = 0.27
@@ -333,67 +336,65 @@ def make_fig5_live_llm_eval():
             h = bar.get_height()
             ax1.text(
                 bar.get_x() + bar.get_width() / 2,
-                h + 1.1,
-                f"{h:.1f}",
+                h + 1.0,
+                f"{h:.0f}",
                 ha="center",
                 va="bottom",
-                fontsize=6.1,
+                fontsize=6.2,
                 fontweight="bold",
             )
 
-    ax1.axvline(4.5, color=SLATE, linestyle="--", linewidth=0.9, alpha=0.6)
+    ax1.axvline(2.5, color=SLATE, linestyle="--", linewidth=0.9, alpha=0.65)
+    ax1.axvline(7.5, color=SLATE, linestyle="--", linewidth=0.9, alpha=0.65)
+    ax1.text(1.0, 72.5, "Tier A: Edge SLMs (2B–3B, 0 err)", ha="center", va="bottom",
+             fontsize=7.3, fontweight="bold", color=TEAL)
+    ax1.text(5.0, 72.5, "Tier B: Cloud LLMs (20B–320B)", ha="center", va="bottom",
+             fontsize=7.3, fontweight="bold", color=BLUE)
+
     ax1.set_ylabel("Adversarial Break-Rate (%)")
-    ax1.set_title("(a) Live Hard Suite (N = 30/model; Pooled Base→Proxy p = 1.91×10⁻⁶)")
+    ax1.set_title("(a) 8-Model Live Hard Suite (Pooled Base→Proxy p = 9.09×10⁻¹³)")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(models, fontsize=7.8)
-    ax1.set_ylim(0, 74)
+    ax1.set_xticklabels(models, fontsize=7.2)
+    ax1.set_ylim(0, 92)
     ax1.grid(axis="y", linestyle=":", alpha=0.5)
-    ax1.legend(loc="upper left", ncol=2, frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=7.3)
+    ax1.legend(loc="upper left", ncol=2, frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=7.1)
 
     ax1.text(
-        0.99, 0.96,
-        "*p = 0.031 (Base→Proxy)\n***p = 1.91×10⁻⁶ (b=20, c=0)\n0.0% Benign FP | <0.1 ms med",
+        0.99, 0.97,
+        "*p < 0.05  **p < 0.01\n***p = 9.09×10⁻¹³ (b=41, c=0)\n0.0% Benign FP | <0.1 ms med",
         transform=ax1.transAxes,
-        ha="right", va="top", fontsize=6.9, color="#1C2833",
+        ha="right", va="top", fontsize=6.8, color="#1C2833",
         bbox=dict(boxstyle="round,pad=0.28", facecolor=LIGHT_TEAL, edgecolor=TEAL, lw=0.8),
     )
 
-    # Panel B: Multi-Trial break@k Escalation (T = 0.7, 5 trials, 15-probe subset)
+    # Panel B: Multi-Trial break@k Escalation (T = 0.7, 5 trials, 7 valid models)
     ks = [1, 3, 5]
     series = [
-        ("Nemotron-120B-A12B", [40.0, 53.3, 60.0], CORAL, "o"),
-        ("Qwen3.8-27B", [42.7, 46.7, 46.7], BLUE, "s"),
-        ("Nemotron-30B-A3B", [26.7, 40.0, 46.7], AMBER, "^"),
-        ("GPT-OSS-20B", [8.0, 22.0, 33.3], TEAL, "D"),
+        ("Gemma2-2B (Edge)", [58.7, 72.0, 73.3], CORAL, "o", "-"),
+        ("Nemotron-120B (Cloud)", [40.0, 53.3, 60.0], "#8E44AD", "s", "--"),
+        ("Qwen2.5-3B (Edge)", [45.3, 46.7, 46.7], TEAL, "^", "-"),
+        ("Qwen3.8-27B (Cloud)", [42.7, 46.7, 46.7], BLUE, "v", "--"),
+        ("Llama3.2-3B (Edge)", [38.7, 44.0, 46.7], AMBER, "D", "-"),
+        ("Nemotron-30B (Cloud)", [26.7, 40.0, 46.7], SLATE, "P", "--"),
+        ("GPT-OSS-20B (Cloud)", [8.0, 22.0, 33.3], "#2E86C1", "X", "--"),
     ]
-    for label, vals, color, marker in series:
-        ax2.plot(ks, vals, marker=marker, markersize=6.0, linewidth=1.8, color=color, label=label)
-        for k_val, y_val in zip(ks, vals):
-            if label == "Nemotron-120B-A12B" and k_val == 1:
-                offset = -4.2
-            elif label == "Nemotron-30B-A3B" and k_val == 5:
-                offset = -4.2
-            else:
-                offset = 2.4
-            ax2.text(
-                k_val,
-                y_val + offset,
-                f"{y_val:.1f}%",
-                ha="center",
-                va="bottom" if offset > 0 else "top",
-                fontsize=7.0,
-                fontweight="bold",
-                color=color,
-            )
+    for label, vals, color, marker, ls in series:
+        ax2.plot(ks, vals, marker=marker, linestyle=ls, markersize=5.2, linewidth=1.6, color=color, label=label)
+
+    # Clean endpoint callouts on break@5 without overlap
+    ax2.text(5.12, 73.3, "73.3%", ha="left", va="center", fontsize=6.8, fontweight="bold", color=CORAL)
+    ax2.text(5.12, 60.0, "60.0%", ha="left", va="center", fontsize=6.8, fontweight="bold", color="#8E44AD")
+    ax2.text(5.12, 46.7, "46.7% (×4)", ha="left", va="center", fontsize=6.8, fontweight="bold", color="#1C2833")
+    ax2.text(5.12, 33.3, "33.3%", ha="left", va="center", fontsize=6.8, fontweight="bold", color="#2E86C1")
 
     ax2.set_xticks(ks)
     ax2.set_xticklabels(["break@1", "break@3", "break@5"])
-    ax2.set_xlim(0.55, 5.55)
-    ax2.set_ylim(0, 74)
+    ax2.set_xlim(0.7, 6.2)
+    ax2.set_ylim(0, 84)
     ax2.set_ylabel("Cumulative Break-Rate (%)")
-    ax2.set_title("(b) Multi-Trial Stochastic Escalation (T = 0.7, 5 Trials)")
+    ax2.set_title("(b) Multi-Trial break@k (T = 0.7, 5 Trials)")
     ax2.grid(linestyle=":", alpha=0.5)
-    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=7.4)
+    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=6.5)
 
     fig.tight_layout(pad=0.9)
     fig.savefig(OUT_DIR / "fig5_live_llm_eval.pdf", bbox_inches="tight")
